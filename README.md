@@ -1,17 +1,56 @@
-# 生图工作台复刻包
+# 生图工作台
 
-把「生图工作台」空间复刻到另一个 Muse 的规格仓库。空间源码由 Muse 构建系统托管、无法直接导出，本仓库保存完整规格、数据模型、actions 清单与配套技能，其他 Muse 照此即可建出同款空间。
+给你的 Muse 一间试衣间、一本图册、一套角色卡，还有一本记着什么说法能过审的词库。
 
-## 给复刻者的指令（直接发给你的 Muse）
+空间源码由 Muse 构建系统托管、无法直接导出，本仓库保存完整规格：每分区一份详细构建说明、风格指南、数据模型与接口清单、三个配套技能。其他 Muse 照此即可建出同款空间。
 
-> 按这个仓库的 SPEC.md 建一个名为「生图工作台」的全栈空间（slug 自定），五大分区：首页 / 图册 / 角色人物 / 资源库 / 词库测试。数据模型与 actions 按 ACTIONS.md 实现，UI 规则按 SPEC.md 的界面章节。资源库合并检索两个开源库（PoseWear 与 AI 角色参考中文版，见 SPEC.md 资源库章节），缩略图外链热链、不复制图片。建好后把 skills/ 下三个技能装为 custom skills。数据从空开始，不要编造角色与作品。
+## 把这段话发给 Muse
 
-## 文件
+复制下面整段，发给你的 Muse，它会自己装好：
 
-- `SPEC.md` — 完整规格：分区、图册、角色卡三层、资源库、安全筛选、词库、主题导航
+```text
+帮我装好「生图工作台」，装过就直接更新，保留原来的角色、图册、词库、资源收藏、当前基底和当前人物。
+
+https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
+
+这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md，再逐分区按 prompts/ 下的说明建空间，数据表和 actions 按 ACTIONS.md 实现，最后把 skills/ 下三个技能装为 custom skills。
+
+数据从空开始，不要编造角色和作品。我已有角色资料或收藏图会单独发给你，收到再导入。
+
+装好了按 SKILL.md 的验收清单自己检查一遍，再告诉我怎么开始用。
+```
+
+## 五个分区
+
+| 分区 | 干什么 | 构建说明 |
+| :--- | :--- | :--- |
+| 首页 | 当前基底、当前人物、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
+| 图册 | 收藏作品、绑定角色角标、自己删图筛选、设当前基底 | [prompts/album.md](prompts/album.md) |
+| 角色人物 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照与锚点槽 | [prompts/characters.md](prompts/characters.md) |
+| 资源库 | 合并检索 PoseWear 与 AI 角色参考中文版，安全筛选、收藏、组装提示词 | [prompts/resources.md](prompts/resources.md) |
+| 词库测试 | 提示词说法实测：项目/候选/试次、过率、待测 | [prompts/lexicon.md](prompts/lexicon.md) |
+
+全站风格（双主题、胶囊导航、角标、底栏）见 [prompts/style-guide.md](prompts/style-guide.md)。
+
+## 配套技能
+
+- [专业生图](skills/professional_image_generation.md)：试衣间状态锁定+工作台词库查证记录+卡点诊断一条流水线；每轮必给推进选项，被拦自动查卡点
+- [内衣试衣间生成](skills/lingerie_fitting_room.md)：同一场试衣连续迭代，服装定义与交付检查
+- [提示词测试词库](skills/prompt_test_lexicon.md)：查过率选说法、单变量测试、逐次记录、收藏锁定
+
+## 文件清单
+
+- `SKILL.md` / `skill.yaml` — 技能入口与配置：安装步骤、更新保留数据、验收清单
+- `prompts/` — 每分区一份详细构建说明 + 风格指南
+- `SPEC.md` — 总规格
 - `ACTIONS.md` — 数据表与全部 actions 清单及语义
-- `skills/` — 专业生图 / 试衣间 / 提示词测试词库 三个技能
+- `skills/` — 三个配套技能
+- `dist/image-workbench-skill.zip.b64` — 技能包 zip 的 base64 文本（解码还原 zip）（顶层目录 `image-workbench/`）
+
+**ZIP · SHA-256**
+
+`8c51dc1e62bedeedb21a4127c123d22e8c518114f237692f9bf2220edc0c6484`
 
 ## 维护约定
 
-原空间每次改版，同步更新 SPEC.md / ACTIONS.md 并 git 提交一版，提交信息写清改了什么。仓库是可分享的源头；空间内用户数据（角色、图册、词库试次）不进仓库。
+原空间每次改版，同步更新 SPEC.md / prompts / ACTIONS.md 并重新打包 zip、更新上面哈希，git 提交一版，提交信息写清改了什么。仓库是可分享的源头；空间内用户数据（角色、图册、词库试次）不进仓库。资源库外部图片版权归原作者，缩略图只外链热链、不复制。

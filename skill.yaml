@@ -1,0 +1,17 @@
+name: image-workbench
+display_name: 生图工作台
+description: 复刻生图工作台空间（首页/图册/角色人物/资源库/词库测试）并安装专业生图、试衣间、提示词测试词库三个配套技能
+entry: SKILL.md
+version: 2.0.0
+includes:
+  - prompts/style-guide.md
+  - prompts/home.md
+  - prompts/album.md
+  - prompts/characters.md
+  - prompts/resources.md
+  - prompts/lexicon.md
+  - SPEC.md
+  - ACTIONS.md
+  - skills/professional_image_generation.md
+  - skills/lingerie_fitting_room.md
+  - skills/prompt_test_lexicon.md
