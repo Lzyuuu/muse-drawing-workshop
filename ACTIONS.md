@@ -1,0 +1,31 @@
+# 数据模型与 Actions
+
+## 数据表
+
+- `projects` 词库项目：名称、维度、骨架条件
+- `candidates` 候选说法：所属项目、说法全文、换了什么、备注
+- `trials` 试次：所属候选、日期、结果（blocked/achieved/reduced）、效果、备注
+- `works` 图册：名称、口令、characterId（可空=未绑定）、骨架、原图/副本路径、SHA256、标签、入册日期、图片
+- `characters` 角色卡三层字段（档案锁定/生图锚点/互动人设，见 SPEC.md）
+- `character_photos` 角色图片槽位：characterId、slotKey、图片、备注
+- `resources` 资源收藏：标题、来源、分类、链接、缩略图 URL、中英提示词、备注、标签、externalKey 去重
+- `workbench_state`：当前基底 workId、当前人物 characterId
+
+## Actions（名称小写无空格）
+
+- `getworkbench` 首页数据：当前基底（带 bound/characterName）、当前人物、统计
+- `listlexicon` / `searchcandidates` 查词库（维度/关键词筛选，后者按过率排序、pending=样本<3）
+- `createproject` / `updateproject` / `deleteproject`（连带候选与试次）
+- `createcandidate` / `updatecandidate` / `deletecandidate`（连带试次）
+- `recordtrial` / `updatetrial` / `deletetrial`（过率自动重算）
+- `importhistory` 历史记录导入（已有跳过）
+- `listworks`（bound=all|bound|unbound、characterId、query）/ `getwork`（id 或名称口令）/ `creatework`（图片 $file 或路径，characterId 可 null）/ `updatework` / `deletework`（只删条目与空间图片，不影响原图文件；删当前基底自动清基底指向）
+- `listcharacters` / `getcharacter`（id 或名称口令，不传返回当前人物）/ `createcharacter` / `updatecharacter` / `deletecharacter`（图保留解绑）
+- `exportcharacter` / `importcharacter` 酒馆式 JSON，extensions.workbench 无损
+- `setcharacterphoto` / `deletecharacterphoto` 槽位图（定妆 9 槽 + 锚点 13 槽 key 见原版描述）
+- `setcurrentbase` workId/characterId 可只传一个，null 清除
+- `assembleprompt` 组装提示词：人物+基底+维度+改什么，可传 resourceId 注入参考并注明来源；detail=core|full，返回 charCount、characterCharCount、driftChecklist、anchorSummary
+- `getinteractioncontext` 互动上下文 detail=core|full，返回 charCount
+- `browseresources` 合并检索两开源库去重（source=merged 默认，返回 deduped、sourceTotals、partialError），含安全筛选与计数口径（见 SPEC.md）
+- `listresources` / `createresource`（externalKey 自动去重）/ `updateresource` / `deleteresource`
+- `seedworkbench` 种子导入（已导入跳过）
