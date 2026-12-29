@@ -47,8 +47,9 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | `01-library-home.png` | 角色库首页·桌面 | 双入口、角色卡网格、当前基底 |
 | `01-library-home-mobile.png` | 角色库首页·移动 | 手机单列/双列、胶囊导航 |
 | `01-library-home-full.png` | 角色库首页·全页 | 整页纵向布局 |
-
-图册、资源与组装、词库页暂无实拍待补：页面无 URL 路由，自动捕获只能拍首页，需人工走查补拍。
+| `02-works-mobile.png` | 图册·移动 | 全部/已绑定/未绑定筛选、角色角标、唤出/设基底/复制骨架/删除 |
+| `03-resources-mobile.png` | 制作台资源与组装·移动 | 参考图库7,162条、角色/姿势/服装/人像/收藏五等分、底部组装条（探针环境外链图加载失败占位，真实设备正常） |
+| `04-lexicon-mobile.png` | 词库·移动 | 项目/说法/试次统计、测试规矩、九维度筛选、按项目/过率排行 |
 
 ## 文件清单
 
@@ -62,7 +63,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`30a9be065a0ab16ed8fbdb98b6769dc31f656dbb86ba6400cbba79b025230702`
+`c4fe663f5335124e03d23c35e46d27e87477a4d312aeaa38303c95f362456257`
 
 ## 维护约定
 

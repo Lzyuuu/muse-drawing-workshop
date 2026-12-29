@@ -59,4 +59,4 @@
 
 ## 截图索引（走查实拍 2026-12-29）
 
-01-library-home 角色库首页桌面、01-library-home-mobile 移动、01-library-home-full 全页。图册/资源与组装/词库页暂无实拍待补（无 URL 路由，自动捕获只能拍首页）。PNG 本体在 dist zip，仓库以 .png.b64 入库，还原命令见 README。
+01-library-home 角色库首页桌面、01-library-home-mobile 移动、01-library-home-full 全页、02-works-mobile 图册移动、03-resources-mobile 资源与组装移动（探针外链图占位）、04-lexicon-mobile 词库移动。后三页为2026-12-29构建审计探针点击帧（390px移动宽）。PNG 本体在 dist zip，仓库以 .png.b64 入库，还原命令见 README。
