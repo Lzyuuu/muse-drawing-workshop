@@ -2,7 +2,7 @@
 
 给你的 Muse 一间试衣间、一本图册、一套角色卡，还有一本记着什么说法能过审的词库。
 
-空间源码由 Muse 构建系统托管、无法直接导出，本仓库保存完整规格：每分区一份详细构建说明、风格指南、数据模型与接口清单、三个配套技能。其他 Muse 照此即可建出同款空间。
+空间源码由 Muse 构建系统托管、无法直接导出，本仓库保存完整规格：每分区一份详细构建说明、风格指南、数据模型与接口清单、专业生图技能、实拍截图。其他 Muse 照此即可建出同款空间。
 
 ## 把这段话发给 Muse
 
@@ -13,30 +13,35 @@
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
-这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md，再逐分区按 prompts/ 下的说明建空间，数据表和 actions 按 ACTIONS.md 实现，最后把 skills/ 下三个技能装为 custom skills。
+这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md，并看 screenshots/ 六张实拍截图定 UI（角色库首页桌面/移动/整页、图册、资源与组装、词库，照截图版式复刻；资源页外链图在真实设备热链正常），再逐分区按 prompts/ 下的说明建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧文件保留作档案不要单独装）。
 
 数据从空开始，不要编造角色和作品。我已有角色资料或收藏图会单独发给你，收到再导入。
 
 装好了按 SKILL.md 的验收清单自己检查一遍，再告诉我怎么开始用。
 ```
 
-## 五个分区
+## 双入口五页
 
-| 分区 | 干什么 | 构建说明 |
+角色库入口：
+
+| 页面 | 干什么 | 构建说明 |
 | :--- | :--- | :--- |
-| 首页 | 当前基底、当前人物、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
-| 图册 | 收藏作品、绑定角色角标、自己删图筛选、设当前基底 | [prompts/album.md](prompts/album.md) |
-| 角色人物 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照与锚点槽 | [prompts/characters.md](prompts/characters.md) |
-| 资源库 | 合并检索 PoseWear 与 AI 角色参考中文版，安全筛选、收藏、组装提示词 | [prompts/resources.md](prompts/resources.md) |
-| 词库测试 | 提示词说法实测：项目/候选/试次、过率、待测 | [prompts/lexicon.md](prompts/lexicon.md) |
+| 首页 | 各角色当前基底、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
+| 角色卡 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照与锚点槽 | [prompts/characters.md](prompts/characters.md) |
+| 图册 | 收藏作品、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
+
+制作台入口：
+
+| 页面 | 干什么 | 构建说明 |
+| :--- | :--- | :--- |
+| 资源与组装 | 只保留 anhao/ai-pose-gallery-zh 一家（角色/姿势/服装/人像四库 7,162 条），安全筛选、收藏、组装台复制含参考图链接 | [prompts/resources.md](prompts/resources.md) |
+| 词库 | 提示词说法实测：项目/候选/试次、过率、待测 | [prompts/lexicon.md](prompts/lexicon.md) |
 
 全站风格（双主题、胶囊导航、角标、底栏）见 [prompts/style-guide.md](prompts/style-guide.md)。
 
 ## 配套技能
 
-- [专业生图](skills/professional_image_generation.md)：试衣间状态锁定+工作台词库查证记录+卡点诊断一条流水线；每轮必给推进选项，被拦自动查卡点
-- [内衣试衣间生成](skills/lingerie_fitting_room.md)：同一场试衣连续迭代，服装定义与交付检查
-- [提示词测试词库](skills/prompt_test_lexicon.md)：查过率选说法、单变量测试、逐次记录、收藏锁定
+- [专业生图（最终版）](skills/professional_image_generation.md)：唯一入口。探底线目标+六轴前沿地图+四轴创意选项+服装定义+词库收藏落点；原内衣试衣间/提示词测试词库技能已并入，旧文件保留作历史档案，不再单独调用
 
 ## 截图（走查实拍 2026-12-29）
 
@@ -57,13 +62,13 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 - `prompts/` — 每分区一份详细构建说明 + 风格指南
 - `SPEC.md` — 总规格
 - `ACTIONS.md` — 数据表与全部 actions 清单及语义
-- `skills/` — 三个配套技能
+- `skills/` — 专业生图最终版（旧试衣间/词库文件为档案）
 - `screenshots/` — 实拍截图 base64
 - `dist/image-workbench-skill.zip.b64` — 技能包 zip 的 base64 文本（解码还原 zip）（顶层目录 `image-workbench/`）
 
 **ZIP · SHA-256**
 
-`c4fe663f5335124e03d23c35e46d27e87477a4d312aeaa38303c95f362456257`
+`4a9ebe9803fbcdc298ad5ef3f7b99b11e90a2b0e1dc5466e2e62d1866880b0ae`
 
 ## 维护约定
 
