@@ -38,6 +38,18 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 - [内衣试衣间生成](skills/lingerie_fitting_room.md)：同一场试衣连续迭代，服装定义与交付检查
 - [提示词测试词库](skills/prompt_test_lexicon.md)：查过率选说法、单变量测试、逐次记录、收藏锁定
 
+## 截图（走查实拍 2026-12-29）
+
+图片以 base64 文本入库（`screenshots/*.png.b64`），还原：`base64 -d 01-library-home.png.b64 > 01-library-home.png`；zip 包内含 PNG 本体。含角色名截图按空间所有者要求原样入库。
+
+| 文件 | 页面 | 版式要点 |
+| :--- | :--- | :--- |
+| `01-library-home.png` | 角色库首页·桌面 | 双入口、角色卡网格、当前基底 |
+| `01-library-home-mobile.png` | 角色库首页·移动 | 手机单列/双列、胶囊导航 |
+| `01-library-home-full.png` | 角色库首页·全页 | 整页纵向布局 |
+
+图册、资源与组装、词库页暂无实拍待补：页面无 URL 路由，自动捕获只能拍首页，需人工走查补拍。
+
 ## 文件清单
 
 - `SKILL.md` / `skill.yaml` — 技能入口与配置：安装步骤、更新保留数据、验收清单
@@ -45,11 +57,12 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 - `SPEC.md` — 总规格
 - `ACTIONS.md` — 数据表与全部 actions 清单及语义
 - `skills/` — 三个配套技能
+- `screenshots/` — 实拍截图 base64
 - `dist/image-workbench-skill.zip.b64` — 技能包 zip 的 base64 文本（解码还原 zip）（顶层目录 `image-workbench/`）
 
 **ZIP · SHA-256**
 
-`66c2951f26b16af32023e49f79e622ad0101e484d4a7ad191d0a8cafbdbca310`
+`30a9be065a0ab16ed8fbdb98b6769dc31f656dbb86ba6400cbba79b025230702`
 
 ## 维护约定
 

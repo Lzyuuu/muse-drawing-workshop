@@ -56,3 +56,7 @@
 - 每角色独立当前基底 `characters.currentBaseWorkId`，取消全局基底与全局当前人物；所有基底显示带角色名，未绑定不能设基底，跨卡/全局清空拒绝，解绑/转绑/删图只清受影响角色。
 - 词库项目角色标签 `characterTags/tagSource/tagEvidence`，可按制作角色过滤（includeUniversal），试次记录制作角色。
 - 同步状态字段与中继 actions：getAnchorSnapshot/requestSync/listSyncChanges/ackSync/applyWriteback/getMigrationStatus；未接通如实标待中继。
+
+## 截图索引（走查实拍 2026-12-29）
+
+01-library-home 角色库首页桌面、01-library-home-mobile 移动、01-library-home-full 全页。图册/资源与组装/词库页暂无实拍待补（无 URL 路由，自动捕获只能拍首页）。PNG 本体在 dist zip，仓库以 .png.b64 入库，还原命令见 README。
