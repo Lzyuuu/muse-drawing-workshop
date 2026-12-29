@@ -22,7 +22,7 @@
 - `listworks`（bound=all|bound|unbound、characterId、query）/ `getwork`（id 或名称口令）/ `creatework`（图片 $file 或路径，characterId 可 null）/ `updatework` / `deletework`（只删条目与空间图片，不影响原图文件；删当前基底自动清基底指向）
 - `listcharacters` / `getcharacter`（id 或名称口令，不传返回当前人物）/ `createcharacter` / `updatecharacter` / `deletecharacter`（图保留解绑）
 - `exportcharacter` / `importcharacter` 酒馆式 JSON，extensions.workbench 无损
-- `setcharacterphoto` / `deletecharacterphoto` 槽位图（定妆 9 槽 + 锚点 13 槽 key 见原版描述）
+- `setcharacterphoto` / `deletecharacterphoto` 槽位图（仅定妆 9 槽；补充锚点 13 槽已整个移除，旧 key 不再接受/导出）
 - `setcurrentbase` workId/characterId 可只传一个，null 清除
 - `assembleprompt` 组装提示词：人物+基底+维度+改什么，可传 resourceId 注入参考并注明来源；detail=core|full，返回 charCount、characterCharCount、driftChecklist、anchorSummary
 - `getinteractioncontext` 互动上下文 detail=core|full，返回 charCount

@@ -27,7 +27,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | 页面 | 干什么 | 构建说明 |
 | :--- | :--- | :--- |
 | 首页 | 各角色当前基底、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
-| 角色卡 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照与锚点槽 | [prompts/characters.md](prompts/characters.md) |
+| 角色卡 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照 9 槽（补充锚点已去掉） | [prompts/characters.md](prompts/characters.md) |
 | 图册 | 收藏作品、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
 
 制作台入口：
