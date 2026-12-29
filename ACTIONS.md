@@ -29,3 +29,9 @@
 - `browseresources` 合并检索两开源库去重（source=merged 默认，返回 deduped、sourceTotals、partialError），含安全筛选与计数口径（见 SPEC.md）
 - `listresources` / `createresource`（externalKey 自动去重）/ `updateresource` / `deleteresource`
 - `seedworkbench` 种子导入（已导入跳过）
+
+## 第一期新增/变更（2026-12-29）
+
+- 新增：getAnchorSnapshot、requestSync、listSyncChanges、ackSync、applyWriteback、getMigrationStatus。
+- 变更：getWorkbench(characterId?)、setCurrentBase（每角色契约）、listLexicon/searchCandidates（characterId+includeUniversal）、createProject/updateProject（characterTags）、recordTrial/updateTrial（characterId）、assemblePrompt（显式制作角色+该角色基底+baseLabel/masterVersion）、getCharacter/getInteractionContext（无选择报 CHARACTER_REQUIRED）、updateCharacter（expectedVersion）、deleteCharacter（解绑数+归档事件）、export/import（基底来源/新卡无基底+warnings）。
+- 数据表新增：sync_changes、migration_log；characters 加 current_base_work_id/master_version/同步字段；projects 加 character_tags/tag_source/tag_evidence；trials 加 character_id。

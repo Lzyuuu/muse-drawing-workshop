@@ -49,8 +49,12 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`1a3cba301e8ba8aa0523d0d2d9d46a130869560b21cc31c806f3be96c45af917`
+`a813ca3cd62ef0c84c9558dc7f391868134df4da28ec176c4a279d455f4acd66`
 
 ## 维护约定
 
 原空间每次改版，同步更新 SPEC.md / prompts / ACTIONS.md 并重新打包 zip、更新上面哈希，git 提交一版，提交信息写清改了什么。仓库是可分享的源头；空间内用户数据（角色、图册、词库试次）不进仓库。资源库外部图片版权归原作者，缩略图只外链热链、不复制。
+
+## 第一期升级说明（2026-12-29）
+
+工作台已重组为角色库/制作台双入口，每角色独立当前基底，词库带角色标签，同步状态与中继 actions 已就绪（伴侣空间接通前显示待中继）。旧库升级走迁移 0006（card-base-v1）：旧全局基底按作品绑定迁入对应角色，计数与旧指针记录在 migration_log，可用 getMigrationStatus 核对零丢失。

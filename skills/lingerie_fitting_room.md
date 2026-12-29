@@ -1,3 +1,5 @@
+> 已于 2026-12-29 并入 professional_image_generation v3 精简版，本文件保留作历史档案，不再单独调用。
+
 > 已于 2026-12-29 整合进 professional_image_generation v2（服装定义手册+交付检查清单），本文件保留作历史档案，不再单独调用。
 
 # 内衣试衣间生成

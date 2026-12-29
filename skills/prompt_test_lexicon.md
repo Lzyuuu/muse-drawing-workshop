@@ -1,3 +1,5 @@
+> 已于 2026-12-29 并入 professional_image_generation v3 精简版，本文件保留作历史档案，不再单独调用。
+
 # 提示词测试词库
 
 词库空间 slug：`ti-shi-ci-ce-shi-ci-ku`（提示词测试词库）。
