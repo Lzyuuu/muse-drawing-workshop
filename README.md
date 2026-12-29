@@ -13,7 +13,7 @@
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
-这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md，并看 screenshots/ 六张实拍截图定 UI（角色库首页桌面/移动/整页、图册、资源与组装、词库，照截图版式复刻；资源页外链图在真实设备热链正常），再逐分区按 prompts/ 下的说明建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧文件保留作档案不要单独装）。
+这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md，并看 screenshots/ 八张实拍截图定 UI（角色库首页桌面/移动/整页、图册、资源与组装、词库收起态/展开说法/展开逐次日志，照截图版式复刻；资源页外链图在真实设备热链正常），再逐分区按 prompts/ 下的说明建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧文件保留作档案不要单独装）。
 
 数据从空开始，不要编造角色和作品。我已有角色资料或收藏图会单独发给你，收到再导入。
 
@@ -54,7 +54,9 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | `01-library-home-full.png` | 角色库首页·全页 | 整页纵向布局 |
 | `02-works-mobile.png` | 图册·移动 | 全部/已绑定/未绑定筛选、角色角标、唤出/设基底/复制骨架/删除 |
 | `03-resources-mobile.png` | 制作台资源与组装·移动 | 参考图库7,162条、角色/姿势/服装/人像/收藏五等分、底部组装条（探针环境外链图加载失败占位，真实设备正常） |
-| `04-lexicon-mobile.png` | 词库·移动 | 项目/说法/试次统计、测试规矩、九维度筛选、按项目/过率排行 |
+| `04-lexicon-collapsed-mobile.png` | 词库收起态·移动 | 项目默认收起只露统计骨架、全部展开/全部收起、九维度筛选 |
+| `04-lexicon-mobile.png` | 词库展开说法·移动 | 展开候选说法、过率百分比大数字、三圆点样本进度、待测标记 |
+| `04-lexicon-log-mobile.png` | 词库展开逐次日志·移动 | 逐次日志展开、日期/结果三类/效果、收起日志 |
 
 ## 文件清单
 
@@ -68,7 +70,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`91917982c03c8b74e323ff039997521ecf4f554849b7263a1167a0a9c7f28719`
+`b1533c8334c63164353a9912837aae392380486294b91a51c54c71eacab149fa`
 
 ## 维护约定
 
