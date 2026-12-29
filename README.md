@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | :--- | :--- | :--- |
 | 首页 | 各角色当前基底、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
 | 角色卡 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照 9 槽（补充锚点已去掉） | [prompts/characters.md](prompts/characters.md) |
-| 图册 | 收藏作品、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
+| 图册 | 收藏作品（制作成果库，收藏不自动同步动态）、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
 
 制作台入口：
 
@@ -72,7 +72,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`c019ac71e54ad55ca65d5676925268816cba4eb39a1124a780dad215c9ecaedf`
+`0477c4554f801936d4e1dc7d36634f87624da3c547ac7c9aa60184e2d7c4c8cb`
 
 ## 维护约定
 
@@ -80,4 +80,4 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 ## 升级说明（2026-12-29）
 
-工作台已重组为角色库/制作台双入口，每角色独立当前基底，词库带角色标签，同步状态与中继 actions 已就绪（伴侣空间接通前显示待中继）。旧库升级走迁移 0006（card-base-v1）：旧全局基底按作品绑定迁入对应角色，计数与旧指针记录在 migration_log，可用 getMigrationStatus 核对零丢失。
+工作台已重组为角色库/制作台双入口，每角色独立当前基底，词库带角色标签，同步状态与中继 actions 已就绪（伴侣空间接通前显示待中继）。动态角色自发、收藏不自动同步动态（2026-12-29 用户定）：图册是制作成果库，新收藏不自动搬成伴侣空间动态，收藏图仅作候选素材、角色挑图发也要重新包装；角色账号/人设核心同步保留，现有动态保留不动。旧库升级走迁移 0006（card-base-v1）：旧全局基底按作品绑定迁入对应角色，计数与旧指针记录在 migration_log，可用 getMigrationStatus 核对零丢失。

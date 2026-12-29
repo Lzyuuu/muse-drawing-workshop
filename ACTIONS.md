@@ -32,4 +32,4 @@
 
 ## 同步中继（2026-12-29）
 
-- `getanchorsnapshot` / `requestsync` / `listsyncchanges` / `acksync` / `applywriteback` / `getmigrationstatus`：与伴侣空间中继同步，未接通如实标待中继；旧全局基底迁移 0006（card-base-v1）计数在 migration_log。
+- `getanchorsnapshot` / `requestsync` / `listsyncchanges` / `acksync` / `applywriteback` / `getmigrationstatus`：与伴侣空间中继同步（角色账号/人设核心同步保留），未接通如实标待中继；旧全局基底迁移 0006（card-base-v1）计数在 migration_log。收藏不自动同步动态：新作品/新收藏不生成建帖任务，图册收藏图仅作候选素材、角色挑图发也要重新包装，动态角色自发，现有动态保留不动。

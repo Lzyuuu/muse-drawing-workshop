@@ -43,6 +43,7 @@
 
 - 生图组装（`assembleprompt`）只注入生图层主锚点：脸/发/色、身高/三围/罩杯/腿长、反向锁定；其余围度作交图前查漂移清单返回（driftChecklist、anchorSummary）。人设、说话风格、喜好永不进生图提示词。
 - 互动（`getinteractioncontext`）只返回互动层，不带生图数字细节。
+- 同步到伴侣空间只保留角色账号/人设核心（白名单字段）；角色卡/收藏变更不自动生成动态，动态角色自发、收藏不自动同步动态。
 - 两者默认精简档 `detail=core`，`detail=full` 才取全部；返回注入字数（charCount、人物档案注入字数）供核对上下文占用。参考量级：生图人物档案注入约 72 字、互动核心约 201 字、完整互动约 463 字——精简档必须明显短于完整档。
 - `getcharacter` 按 id 或名称/口令查，无选择报 CHARACTER_REQUIRED（无全局当前人物）；`listcharacters` 支持关键词搜索。
 
