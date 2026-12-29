@@ -41,7 +41,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 ## 配套技能
 
-- [专业生图（最终版）](skills/professional_image_generation.md)：唯一入口。探底线目标+六轴前沿地图+四轴创意选项+服装定义+词库收藏落点；原内衣试衣间/提示词测试词库技能已并入，旧文件保留作历史档案，不再单独调用
+- [专业生图（整合精简版）](skills/professional_image_generation.md)：唯一入口。探底线目标+五项对齐+两段式推进+词库账本+六轴前沿与选项选材池+服装定义+词库收藏落点；原内衣试衣间/提示词测试词库技能已并入，旧文件保留作历史档案，不再单独调用
 
 ## 截图（走查实拍 2026-12-29）
 
