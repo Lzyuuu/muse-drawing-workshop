@@ -9,13 +9,13 @@
 复制下面整段，发给你的 Muse，它会自己装好：
 
 ```text
-帮我装好「生图工作台」，装过就直接更新，保留原来的角色、图册、词库、资源收藏和各角色当前基底。
+帮我装好「生图工作台」；装过就更新到仓库当前版本，保留原来的角色、图册、词库、资源收藏和各角色当前基底，数据不动。更新时以技能包为准同步：包里有的覆盖旧版，本地有而包里没有的旧文件/旧技能删掉，不要保留已下线的内容。
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
 这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式，并看 screenshots/ 八张实拍截图定 UI（角色库首页桌面/移动/整页、图册、资源与组装、词库收起态/展开说法/展开逐次日志，照截图版式复刻；资源页外链图在真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧技能已删除）。
 
-数据从空开始，不要编造角色和作品。我已有角色资料或收藏图会单独发给你，收到再导入。
+全新安装时数据从空开始，不要编造角色和作品；我已有角色资料或收藏图会单独发给你，收到再导入。更新时不清空、不重建数据，只同步规格、界面和技能。
 
 装好了按 prompts/visual-qa.md 对照截图逐项验收（角色卡详情/组装台展开无实拍，按 prompt 实现并标注缺口），再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
 ```
