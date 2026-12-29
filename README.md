@@ -49,10 +49,10 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 | 文件 | 页面 | 版式要点 |
 | :--- | :--- | :--- |
-| `01-library-home.png` | 角色库首页·桌面 | 双入口、角色卡网格、当前基底 |
-| `01-library-home-mobile.png` | 角色库首页·移动 | 手机单列/双列、胶囊导航 |
-| `01-library-home-full.png` | 角色库首页·全页 | 整页纵向布局 |
-| `02-works-mobile.png` | 图册·移动 | 全部/已绑定/未绑定筛选、角色角标、唤出/设基底/复制骨架/删除 |
+| `01-library-home.png` | 角色库首页·桌面 | 双入口、当前基底（瀑布流改版前实拍，基底排版以 SPEC/prompts 为准，待补拍） |
+| `01-library-home-mobile.png` | 角色库首页·移动 | 胶囊导航（瀑布流改版前实拍，待补拍） |
+| `01-library-home-full.png` | 角色库首页·全页 | 整页纵向布局（瀑布流改版前实拍，待补拍） |
+| `02-works-mobile.png` | 图册·移动 | 全部/已绑定/未绑定筛选、角色角标、唤出/设基底/复制骨架/删除（瀑布流改版前实拍，图册排版以 SPEC/prompts 为准，待补拍） |
 | `03-resources-mobile.png` | 制作台资源与组装·移动 | 参考图库7,162条、角色/姿势/服装/人像/收藏五等分、底部组装条（探针环境外链图加载失败占位，真实设备正常） |
 | `04-lexicon-collapsed-mobile.png` | 词库收起态·移动 | 项目默认收起只露统计骨架、全部展开/全部收起、九维度筛选 |
 | `04-lexicon-mobile.png` | 词库展开说法·移动 | 展开候选说法、过率百分比大数字、三圆点样本进度、待测标记 |
@@ -72,7 +72,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`25f5008f89aac2cf009fa5b2a9e9a2a1fd850b51ebf42d8413f54630a5fad9f9`
+`39f6e4c2f2fe2b66ce6d73b84c62c9df16b8393920306a3f7c9bff1af14658ef`
 
 ## 维护约定
 
