@@ -33,3 +33,12 @@
 ## 同步中继（2026-12-29）
 
 - `getanchorsnapshot` / `requestsync` / `listsyncchanges` / `acksync` / `applywriteback` / `getmigrationstatus`：与伴侣空间中继同步（角色账号/人设核心同步保留），未接通如实标待中继；旧全局基底迁移 0006（card-base-v1）计数在 migration_log。收藏不自动同步动态：新作品/新收藏不生成建帖任务，图册收藏图仅作候选素材、角色挑图发也要重新包装，动态角色自发，现有动态保留不动。
+
+## W1-W4（2026-12-29）
+
+- 数据表增量（迁移 0008，只增不改旧语义）：`characters.gender`；`character_photos.is_primary/photo_version/source_slot_key/source_version/user_selected`；`works.source_kind`（liked/production，旧行空=未标注不回填）+ `works.request_id` 唯一幂等键；新表 `character_form_requests`（精简表单 requestId 幂等+锁定草稿）、`shoot_requests`（生活拍摄请求，穿着/场景快照固化）。
+- W1 `previewcharacterform`（15 项映射档案/锚点/互动、差异、锁定冲突、自然语言抽取未确认清单，不写库）/ `savecharacterform`（requestId 幂等不建双卡、空白沿用、clearFields 单独确认、锁定未确认暂存草稿不驱动同步、confirmLocked 补写；仅名字可建角）。
+- W2 `setprimaryportrait`（每角色至多一张主定妆，未指定不强行指定）/ `deriveavatar`（主定妆/指定槽位/已绑定作品 workId+sha256 只预览不落库）/ `confirmavatar`（落 avatar 槽+来源版本+user_selected 自选标记，同步待中继如实标注；换头像不动定妆、更新定妆保留自选头像）。
+- W3 `savelikedwork`（按 requestId 或 characterId+sha256 复用已有条目只补绑定口令、不重复入册；sourceKind 区分用户喜欢/制作留档；不设基底、不产生同步事件、不发动态）/ `resolveoriginal`（按角色+sha256 核验回原图，角色/哈希不符报错、不回退其他角色基底）。`listworks` 增 sourceKind 筛选。
+- W4 `requestlifeshot`（requestId 幂等、快照固化、返回组装台预填，不生图不发帖）/ `listshootrequests` / `finishlifeshot`（done 验作品绑定+哈希、failed 同 requestId 重试、无空帖无自动收藏，入册走 savelikedwork 标 production）。
+- 同步白名单增 gender/city/addressUser/dailyOutfit 与主定妆/头像来源元数据；图册 works 投影恒空不变，动态角色自发铁律不变。
