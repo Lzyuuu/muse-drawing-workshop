@@ -9,15 +9,15 @@
 复制下面整段，发给你的 Muse，它会自己装好：
 
 ```text
-帮我装好「生图工作台」，装过就直接更新，保留原来的角色、图册、词库、资源收藏、当前基底和当前人物。
+帮我装好「生图工作台」，装过就直接更新，保留原来的角色、图册、词库、资源收藏和各角色当前基底。
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
-这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md，并看 screenshots/ 八张实拍截图定 UI（角色库首页桌面/移动/整页、图册、资源与组装、词库收起态/展开说法/展开逐次日志，照截图版式复刻；资源页外链图在真实设备热链正常），再逐分区按 prompts/ 下的说明建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧文件保留作档案不要单独装）。
+这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式，并看 screenshots/ 八张实拍截图定 UI（角色库首页桌面/移动/整页、图册、资源与组装、词库收起态/展开说法/展开逐次日志，照截图版式复刻；资源页外链图在真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧文件保留作档案不要单独装）。
 
 数据从空开始，不要编造角色和作品。我已有角色资料或收藏图会单独发给你，收到再导入。
 
-装好了按 SKILL.md 的验收清单自己检查一遍，再告诉我怎么开始用。
+装好了按 prompts/visual-qa.md 对照截图逐项验收（角色卡详情/组装台展开无实拍，按 prompt 实现并标注缺口），再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
 ```
 
 ## 双入口五页
@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | 资源与组装 | 只保留 anhao/ai-pose-gallery-zh 一家（角色/姿势/服装/人像四库 7,162 条），安全筛选、收藏、组装台复制含参考图链接 | [prompts/resources.md](prompts/resources.md) |
 | 词库 | 提示词说法实测：项目/候选/试次、过率、待测 | [prompts/lexicon.md](prompts/lexicon.md) |
 
-全站风格（双主题、胶囊导航、角标、底栏）见 [prompts/style-guide.md](prompts/style-guide.md)。
+全站风格数值（色值/字号/间距/圆角/控件高度，双主题、双入口导航、角标、组装条）见 [prompts/style-guide.md](prompts/style-guide.md)，截图对照验收见 [prompts/visual-qa.md](prompts/visual-qa.md)。
 
 ## 配套技能
 
@@ -57,11 +57,13 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | `04-lexicon-collapsed-mobile.png` | 词库收起态·移动 | 项目默认收起只露统计骨架、全部展开/全部收起、九维度筛选 |
 | `04-lexicon-mobile.png` | 词库展开说法·移动 | 展开候选说法、过率百分比大数字、三圆点样本进度、待测标记 |
 | `04-lexicon-log-mobile.png` | 词库展开逐次日志·移动 | 逐次日志展开、日期/结果三类/效果、收起日志 |
+| `05-characters-mobile.png` | 角色卡详情·移动 | **缺口待补拍**：左右栏/核心卡/折叠区，补拍后回填 |
+| `06-assemble-mobile.png` | 组装台展开态·移动 | **缺口待补拍**：槽位/画风/镜头/复制清单，补拍后回填 |
 
 ## 文件清单
 
 - `SKILL.md` / `skill.yaml` — 技能入口与配置：安装步骤、更新保留数据、验收清单
-- `prompts/` — 每分区一份详细构建说明 + 风格指南
+- `prompts/` — 每页一份构建说明（含 UI 细节）+ 样式指南（数值写死）+ visual-qa 截图验收
 - `SPEC.md` — 总规格
 - `ACTIONS.md` — 数据表与全部 actions 清单及语义
 - `skills/` — 专业生图最终版（旧试衣间/词库文件为档案）
@@ -70,12 +72,12 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`b1533c8334c63164353a9912837aae392380486294b91a51c54c71eacab149fa`
+`f3e17c9c2bd82f2482d707213680b325b9f3544606ed3fe8c0d6535084e0d162`
 
 ## 维护约定
 
 原空间每次改版，同步更新 SPEC.md / prompts / ACTIONS.md 并重新打包 zip、更新上面哈希，git 提交一版，提交信息写清改了什么。仓库是可分享的源头；空间内用户数据（角色、图册、词库试次）不进仓库。资源库外部图片版权归原作者，缩略图只外链热链、不复制。
 
-## 第一期升级说明（2026-12-29）
+## 升级说明（2026-12-29）
 
 工作台已重组为角色库/制作台双入口，每角色独立当前基底，词库带角色标签，同步状态与中继 actions 已就绪（伴侣空间接通前显示待中继）。旧库升级走迁移 0006（card-base-v1）：旧全局基底按作品绑定迁入对应角色，计数与旧指针记录在 migration_log，可用 getMigrationStatus 核对零丢失。
