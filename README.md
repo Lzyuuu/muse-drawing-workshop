@@ -72,7 +72,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`c33ab987d0575e7da9fd7c07f05d559e51b84189433ff1ac112eae0e32c89bb9`
+`12ccd4469e8bc08466aae331029c66079e20f6d9fe4a171b0e17edc4885fe6fd`
 
 ## 维护约定
 
