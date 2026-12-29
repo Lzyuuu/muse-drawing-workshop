@@ -2,7 +2,7 @@ name: image-workbench
 display_name: 生图工作台
 description: 复刻生图工作台空间（角色库首页/角色卡/图册 + 制作台资源与组装/词库）并安装专业生图技能
 entry: SKILL.md
-version: 2.2.0
+version: 2.3.0
 includes:
   - prompts/style-guide.md
   - prompts/home.md

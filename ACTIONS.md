@@ -42,3 +42,5 @@
 - W3 `savelikedwork`（按 requestId 或 characterId+sha256 复用已有条目只补绑定口令、不重复入册；sourceKind 区分用户喜欢/制作留档；不设基底、不产生同步事件、不发动态）/ `resolveoriginal`（按角色+sha256 核验回原图，角色/哈希不符报错、不回退其他角色基底）。`listworks` 增 sourceKind 筛选。
 - W4 `requestlifeshot`（requestId 幂等、快照固化、返回组装台预填，不生图不发帖）/ `listshootrequests` / `finishlifeshot`（done 验作品绑定+哈希、failed 同 requestId 重试、无空帖无自动收藏，入册走 savelikedwork 标 production）。
 - 同步白名单增 gender/city/addressUser/dailyOutfit 与主定妆/头像来源元数据；图册 works 投影恒空不变，动态角色自发铁律不变。
+
+- 收集箱（2026-12-29）：新表 `inbox_items`（requestId+outputIndex 唯一幂等、status pending/promoted/deleted、characterId 可空、promotedWorkId）。生图默认逐张入收集箱；喜欢/留档/绑角色保持 pending；明确收藏锁定或手动添加到正式图册才升级 works，重复升级返回原 workId；删除后迟到回调不恢复、已删升级被拒。`getworkbench` 增 inboxPendingCount 单列待定，正式统计不变。createWork/saveLikedWork 先入收集箱不得绕过。
