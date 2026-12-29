@@ -32,3 +32,7 @@
 - [ ] `05-characters-mobile.png` 角色卡列表/详情左右栏（手机约 60px 头像列）——当前无实拍，补拍后回填本清单与 README 截图表
 - [ ] `06-assemble-mobile.png` 组装台展开态（槽位/画风/镜头/复制清单）——当前无实拍，同上
 - [ ] 暗黑主题帧——当前无实拍，色值标【未实测】
+
+## assemblePrompt 引用回显验收（2026-12-29，现行）
+- [ ] assemblePrompt 带 externalKey 的 pose/costume 槽调用，references 回显 resourceId/externalKey 与传入一致；旧调用不带新字段照常返回 null/""
+- [ ] references 回显可组装伴侣 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）；同步白名单无身材数字/骨架/口令/路径

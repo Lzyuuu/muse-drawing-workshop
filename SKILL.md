@@ -70,3 +70,7 @@
 - [ ] 专业生图 custom skill 已装且能被搜到，技能内 slug 与实际空间一致
 
 - 待定收集箱：生图成功默认逐张自动收进收集箱，喜欢仍待定；只有用户明确收藏锁定或在收集箱手动添加到正式图册才升级正式图册。收集失败明说，不声称已收藏。
+
+## assemblePrompt 引用回显验收（2026-12-29，现行）
+- [ ] assemblePrompt pose/costume 槽带 externalKey 调用，references 每项回显 resourceId（number|null）与 externalKey；不带新字段旧调用照常返回
+- [ ] 伴侣拍照引用记录：references 回显可直接组装 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间；同步白名单仍无身材数字/骨架/口令/路径

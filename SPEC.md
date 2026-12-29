@@ -80,3 +80,10 @@
 - 媒体一份两视图（工作台侧）：媒体索引 mediaId、收藏升级复用 ID、已发标记、删图册只移除制作档案关联不删原图；旧作品按需映射未全量回填；跨端共享读取未打通如实标「待同步」。
 - 确认弹窗统一屏幕正中，取消零写入。
 - 收集必须存图（2026-12-29）：收集入口没带图片本体明确报错拒绝建条目，只记文件路径不算收集；同键带图回放回填此前没存图的条目（待定与已升级正式作品都补同一 mediaId，已有图不覆盖）；无图条目不能升级进正式图册；手动添加表单图片必选，失败原因直接显示。
+
+## assemblePrompt 引用回显与伴侣拍照引用记录（2026-12-29，现行）
+
+- 组装槽位 schema（assembleSlotSchema）每槽增 `externalKey`（string，trim、max 200、默认 ""），与既有 `resourceId` 并列：browseResources 条目带 externalKey、listResources 收藏带数字 id，两种来源都能稳定标识所用姿势/服装参考。
+- `assemblePrompt` 返回的 `references` 每项回显 `resourceId`（number|null）与 `externalKey`（string），取自对应 slot，response schema 同步；不带新字段的旧调用照常返回（resourceId=null、externalKey=""），向后兼容，action 不增不删不改名。
+- 伴侣拍照引用记录：伴侣空间 shootingInstruction 派发方用 browseResources/listResources 挑姿势服装、assemblePrompt 组装（mode=character-card、ownCharacterId 注入锚点+基底，pose/costume 槽带 externalKey/resourceId）后，直接把 references 回显组装成 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间，引用 id 稳定可核，不靠标题猜。resourceRefs 非空是伴侣侧 verified 服务端判定条件之一。
+- 边界不变：身材数字（厘米+罩杯双写）只在工作台角色卡锚点与生图提示词里，listSyncChanges 同步白名单不含身材数字/骨架/口令/路径，伴侣空间只收引用 id 与布尔证据；锚点注入、searchCandidates 高过率、browseResources 语义不变。

@@ -72,7 +72,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`12ccd4469e8bc08466aae331029c66079e20f6d9fe4a171b0e17edc4885fe6fd`
+`b1812deaf8775d6fcec80ed0366b9901bcfe9722e1a7140b609d5248c22a41ba`
 
 ## 维护约定
 
@@ -81,3 +81,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 ## 升级说明（2026-12-29）
 
 工作台已重组为角色库/制作台双入口，每角色独立当前基底，词库带角色标签，同步状态与中继 actions 已就绪（伴侣空间接通前显示待中继）。动态角色自发、收藏不自动同步动态（2026-12-29 用户定）：图册是制作成果库，新收藏不自动搬成伴侣空间动态，收藏图仅作候选素材、角色挑图发也要重新包装；角色账号/人设核心同步保留，现有动态保留不动。旧库升级走迁移 0006（card-base-v1）：旧全局基底按作品绑定迁入对应角色，计数与旧指针记录在 migration_log，可用 getMigrationStatus 核对零丢失。
+
+## assemblePrompt 引用回显（2026-12-29，现行）
+
+组装槽位可带 `externalKey`（与 `resourceId` 并列），`assemblePrompt` 返回 references 每项回显 resourceId/externalKey；伴侣拍照派发据此把所用姿势/服装参考记入 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）。身材数字只在工作台/提示词，不进伴侣空间。详见 SPEC.md 与 ACTIONS.md 对应节。

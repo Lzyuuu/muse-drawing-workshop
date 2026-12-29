@@ -31,3 +31,8 @@
 
 ## W4 增补（2026-12-29）
 - 组装台顶部「生活拍摄请求」按钮打开面板：角色/用途/穿着快照/场景快照/表情提交并预填（角色卡模式+导演便签），请求列表可预填到组装台、结果回填（状态/作品 ID/sha256/失败原因）。
+
+## assemblePrompt 引用回显与伴侣拍照引用记录（2026-12-29，现行）
+组装槽位增 externalKey（trim、max200、默认""，与 resourceId 并列）：browseResources 条目用 externalKey、收藏用数字 resourceId 标识参考。assemblePrompt 返回 references 每项回显 resourceId（number|null）与 externalKey（string）取自对应 slot，旧调用兼容。伴侣拍照派发（shootingInstruction）挑姿势服装组装后，把 references 回显记入 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间；身材数字只在工作台锚点/提示词，不随引用进伴侣空间。
+
+验收：带 externalKey 的 pose/costume 槽调用 references 回显正确；不带新字段旧调用照常。

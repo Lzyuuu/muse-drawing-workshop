@@ -45,3 +45,8 @@
 
 - 收集箱（2026-12-29）：新表 `inbox_items`（requestId+outputIndex 唯一幂等、status pending/promoted/deleted、characterId 可空、promotedWorkId）。生图默认逐张入收集箱；喜欢/留档/绑角色保持 pending；明确收藏锁定或手动添加到正式图册才升级 works，重复升级返回原 workId；删除后迟到回调不恢复、已删升级被拒。`getworkbench` 增 inboxPendingCount 单列待定，正式统计不变。createWork/saveLikedWork 先入收集箱不得绕过。
 - 收集必须存图（2026-12-29）：collectOutput/createWork/saveLikedWork/registerCharacterSelfie 共用收集入口，没带图片本体（imageBase64/$file 原图）且同一 mediaId 索引里也没有原图时明确报错、拒绝建条目，只传 originalPath/sha256 只记路径不算收集；同 requestId+outputIndex 带图回放时原条目没存图则回填同一 mediaId 原图（pending 与已 promoted/正式作品都补，收集箱条目+正式作品+媒体索引一并补齐，已有图不覆盖、不存第二份，回填前核 sha256）；回放仍没带图且原条目也没图同样报错；deleted 不恢复。promoteInbox 无图条目逐项失败不能升级，先带图回放回填。
+
+## assemblePrompt 引用回显（2026-12-29，现行）
+
+- `assembleprompt` 槽位增 `externalKey`（trim、max 200、默认 ""），与 `resourceId` 并列传入 pose/costume 等槽；返回 `references[]` 每项回显 `resourceId`（number|null）与 `externalKey`（string），取自对应 slot，response schema 同步。旧调用不带 externalKey 照常返回（null/""），兼容不破。
+- 伴侣拍照引用记录：派发方（伴侣 shootingInstruction）把 references 回显直接记入 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间作拍摄证据；工作台只提供稳定引用 id，不向伴侣同步身材数字/骨架/口令/路径（listSyncChanges 白名单不变）。
