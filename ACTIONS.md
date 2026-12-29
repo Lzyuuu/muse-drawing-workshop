@@ -44,3 +44,4 @@
 - 同步白名单增 gender/city/addressUser/dailyOutfit 与主定妆/头像来源元数据；图册 works 投影恒空不变，动态角色自发铁律不变。
 
 - 收集箱（2026-12-29）：新表 `inbox_items`（requestId+outputIndex 唯一幂等、status pending/promoted/deleted、characterId 可空、promotedWorkId）。生图默认逐张入收集箱；喜欢/留档/绑角色保持 pending；明确收藏锁定或手动添加到正式图册才升级 works，重复升级返回原 workId；删除后迟到回调不恢复、已删升级被拒。`getworkbench` 增 inboxPendingCount 单列待定，正式统计不变。createWork/saveLikedWork 先入收集箱不得绕过。
+- 收集必须存图（2026-12-29）：collectOutput/createWork/saveLikedWork/registerCharacterSelfie 共用收集入口，没带图片本体（imageBase64/$file 原图）且同一 mediaId 索引里也没有原图时明确报错、拒绝建条目，只传 originalPath/sha256 只记路径不算收集；同 requestId+outputIndex 带图回放时原条目没存图则回填同一 mediaId 原图（pending 与已 promoted/正式作品都补，收集箱条目+正式作品+媒体索引一并补齐，已有图不覆盖、不存第二份，回填前核 sha256）；回放仍没带图且原条目也没图同样报错；deleted 不恢复。promoteInbox 无图条目逐项失败不能升级，先带图回放回填。
