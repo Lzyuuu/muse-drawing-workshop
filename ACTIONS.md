@@ -19,10 +19,10 @@
 - `createcandidate` / `updatecandidate` / `deletecandidate`（连带试次）
 - `recordtrial`（带 characterId）/ `updatetrial` / `deletetrial`（过率自动重算）
 - `importhistory` 历史记录导入（已有跳过）
-- `listworks`（bound=all|bound|unbound、characterId、query）/ `getwork`（id 或名称口令）/ `creatework`（图片 $file 或路径，characterId 可 null）/ `updatework` / `deletework`（只删条目与空间图片，不影响原图文件；删某角色基底只清该角色指向）
+- `listworks`（bound=all|bound|unbound、characterId、query）/ `getwork`（id 或名称口令）/ `creatework`（图片 $file 或路径，手动新增 characterId 可 null，用户说喜欢时传角色 ID 和唤出口令）/ `updatework` / `deletework`（只删条目与空间图片，不影响原图文件；删某角色基底只清该角色指向）
 - `listcharacters` / `getcharacter`（id 或名称口令，无选择报 CHARACTER_REQUIRED）/ `createcharacter` / `updatecharacter`（expectedVersion）/ `deletecharacter`（图保留解绑，返回解绑数+归档事件）
 - `exportcharacter` / `importcharacter` 酒馆式 JSON，extensions.workbench 无损
-- `setcharacterphoto` / `deletecharacterphoto` 槽位图（仅定妆 9 槽；补充锚点 13 槽已整个移除，旧 key 不再接受/导出）
+- `setcharacterphoto` / `deletecharacterphoto` 维护定妆照，兼容已有定妆照 slotKey 和备注，继续排除补充锚点。列表、详情和首页统一实时计算。N 为该角色实际有图的定妆照数，图片完整度 = N >= 1 ? 100% : 0%。空槽、仅备注、头像、图册作品和当前基底均不计入。
 - `setcurrentbase` 每角色契约：为指定角色设/清其基底，未绑定图不能设、跨卡拒绝
 - `assembleprompt` 组装提示词：显式制作角色+该角色基底（baseLabel/masterVersion）+维度+改什么，可传 resourceId 注入参考并注明来源；detail=core|full，返回 charCount、characterCharCount、driftChecklist、anchorSummary
 - `getinteractioncontext` 互动上下文 detail=core|full，返回 charCount，无选择报 CHARACTER_REQUIRED

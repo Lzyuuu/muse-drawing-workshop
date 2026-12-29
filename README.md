@@ -27,8 +27,8 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | 页面 | 干什么 | 构建说明 |
 | :--- | :--- | :--- |
 | 首页 | 各角色当前基底、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
-| 角色卡 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照 9 槽（补充锚点已去掉） | [prompts/characters.md](prompts/characters.md) |
-| 图册 | 收藏作品（制作成果库，收藏不自动同步动态）、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
+| 角色卡 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照有一张即 100%，无图为 0%，只显示实有张数，不催填 | [prompts/characters.md](prompts/characters.md) |
+| 图册 | 喜欢的图只存入图册，绑定角色并带唤出口令，不另设入口，不自动同步动态、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
 
 制作台入口：
 
@@ -72,7 +72,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 **ZIP · SHA-256**
 
-`0477c4554f801936d4e1dc7d36634f87624da3c547ac7c9aa60184e2d7c4c8cb`
+`23323a32e7d27fbb268f5336dc2ed0441f8541a8ff1f4a6fe42eec42b270b075`
 
 ## 维护约定
 
