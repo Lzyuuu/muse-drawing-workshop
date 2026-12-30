@@ -126,3 +126,22 @@
 
 ## 第二期（2026-12-30）协议v4
 协议revision/角色字段版本/基底版本链/所有权交接冻结/角色事件与记忆快照，冲突不覆盖。详见工作台getprotocol v4。
+
+## 全局转盘 + 生活槽位待发池 + 凌晨规划（2026-12-30）
+黏人度只作转盘权重（权重=黏人度×距上次发帖时长系数1~4倍），不再各自频率。runproactivecheck 每10分钟 tick（🟢），到随机间隔（默认45–90分钟）才真抽：默认时段08:00–23:00与角色时段取交集、80%抽1人20%抽2人、全局日上限14、单角色冷却≥3小时/日上限3，参数全部在设置「全局主动调度」面板可调（getproactivescheduler/updateproactivescheduler 持久化）。
+生活计划先行：每角色真实生活节律（起床/三餐/通勤上班/午餐/下午/下班/晚餐/洗澡/睡前，工作日周末、职业不同）。凌晨规划 cron companion-night-life-plan（默认00:30 Asia/Shanghai、🔴每天1次、一次规划七位）结合人设/职业/爱好/地点/倾向/双淫乱度/昨日状态输出结构化槽位，savelifeplan 落空间，可顺手预生成上午/白天优先槽位素材总上限6；规划失败服务端兜底模板（lifePlanTemplate）生成基础计划。服务端白天推进 lifeState 与轨迹足迹（🟢）。
+待发池 proactivePool：池项必须绑定生活槽位 slot{slotId,date,start,end,kind,activity,place,outfit,light,mood}，含图+文案+地点+心情+完整拍摄证据，状态 ready/used/expired，每角色目标3条、剩0–1缺货、3天或槽位错过过期。转盘只发布与当前时间/槽位匹配（±宽限45分钟）的池项，同一 mutate 原子领取（ready→used+建帖，sourceKey=pool/<poolId> 防重复）零Agent唤醒；不匹配绝不凑数。池空/缺货只派一个批量补货任务（kind=proactiveBatch，pending去重）一次唤醒：先发到点匹配条，再按未来24–72小时槽位缺口补池，总上限6，七位本侧补（珍珠/柳如烟生成代劳，配置人设归岬奈奈美/凪光），单条被拦退档不连坐，证据门槛不变。入池 addtoproactivepool、回写 recordproactivebatchresult、手动 requestproactivebatch、读池 listproactivepool、读计划 getlifeplan。
+私信单独小池单独计数：每天转盘抽1–2人、每轮至多1条，池有匹配项服务端直接落线程零唤醒，池空并入同一批量任务。
+设置UI：全局设置加转盘面板（参数、凌晨规划开关/时间、每角色池数量/槽位覆盖/当前状态/今日计划、手动触发一轮/手动补池）。不动同步面板与备份owner-only。requestproactivenow 单人手动触发保留。
+
+## acksync 已删除角色归档回执（2026-12-30 修复）
+- 角色卡已删除时，`acksync` 若 eventId 命中同 characterId、同 version 的 archive 同步事件，标记该事件 ackedAt 并成功返回；重复回执幂等、不覆盖首次 ackedAt、不复活角色卡。
+- eventId 不存在、characterId/version 不匹配、事件非 archive、未带 eventId 仍明确拒绝；ok=false 不标记。仅主人/主人中继限制不变。
+- 2026-12-30 已回执柳如烟 seq14 archive 事件（characterId=8、version=4），listsyncchanges(afterSeq=13) 核对 ackedAt 已填，未回执清零。
+
+## 2026-12-30 晚进展（现行）
+- 角色六位（柳如烟角色卡已删，图册原图保留未绑定；归档回执 acksync 已修复）。
+- 首页「快速唤出」整块删除，唤出在图册内；图册选择框默认隐藏，进多选才出现小勾选框，待定收集箱支持多选。
+- 角色卡详情手机端：顶部两行、删副标题、删标题条与×、重复点角色卡页签回列表、左右栏独立滚动整页锁定、左右外框对齐。
+- 协议 v4（getprotocol 为准），服务端定时拉图同步面板间隔可调默认5分钟。
+- 截图为 2026-12-29/30 帧，冲突处以本文为准。
