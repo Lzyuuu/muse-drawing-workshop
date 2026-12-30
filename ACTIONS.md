@@ -50,3 +50,7 @@
 
 - `assembleprompt` 槽位增 `externalKey`（trim、max 200、默认 ""），与 `resourceId` 并列传入 pose/costume 等槽；返回 `references[]` 每项回显 `resourceId`（number|null）与 `externalKey`（string），取自对应 slot，response schema 同步。旧调用不带 externalKey 照常返回（null/""），兼容不破。
 - 伴侣拍照引用记录：派发方（伴侣 shootingInstruction）把 references 回显直接记入 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间作拍摄证据；工作台只提供稳定引用 id，不向伴侣同步身材数字/骨架/口令/路径（listSyncChanges 白名单不变）。
+
+## 2026-12-30 图册照片设为定妆照
+- `setworkasprimaryportrait`：入参只传 `{workId}`，角色由作品绑定推导，不传 characterId。已绑定作品登记为该角色定妆照并设为主定妆，复用同一 mediaId 与同一原图对象不复制字节，条目 id `portrait-work-<workId>`，旧主定妆自动让位；不动头像、当前基底、图册条目与口令。
+- 出参含 `alreadyPrimary`（重复设置幂等 true、不新增条目）、`portraitCount`、`imageCompletenessPct`（N>=1 为 100，否则 0）。未绑定作品服务端如实报错、不建条目。

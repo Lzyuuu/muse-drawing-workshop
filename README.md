@@ -85,3 +85,6 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 ## assemblePrompt 引用回显（2026-12-29，现行）
 
 组装槽位可带 `externalKey`（与 `resourceId` 并列），`assemblePrompt` 返回 references 每项回显 resourceId/externalKey；伴侣拍照派发据此把所用姿势/服装参考记入 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）。身材数字只在工作台/提示词，不进伴侣空间。详见 SPEC.md 与 ACTIONS.md 对应节。
+
+## 2026-12-30 图册照片设为定妆照
+角色卡关联图册照片详情可一键「设为定妆照」设为主定妆（动作 `setworkasprimaryportrait`，契约见 ACTIONS.md，UI 见 prompts/album.md）。

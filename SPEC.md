@@ -87,3 +87,6 @@
 - `assemblePrompt` 返回的 `references` 每项回显 `resourceId`（number|null）与 `externalKey`（string），取自对应 slot，response schema 同步；不带新字段的旧调用照常返回（resourceId=null、externalKey=""），向后兼容，action 不增不删不改名。
 - 伴侣拍照引用记录：伴侣空间 shootingInstruction 派发方用 browseResources/listResources 挑姿势服装、assemblePrompt 组装（mode=character-card、ownCharacterId 注入锚点+基底，pose/costume 槽带 externalKey/resourceId）后，直接把 references 回显组装成 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间，引用 id 稳定可核，不靠标题猜。resourceRefs 非空是伴侣侧 verified 服务端判定条件之一。
 - 边界不变：身材数字（厘米+罩杯双写）只在工作台角色卡锚点与生图提示词里，listSyncChanges 同步白名单不含身材数字/骨架/口令/路径，伴侣空间只收引用 id 与布尔证据；锚点注入、searchCandidates 高过率、browseResources 语义不变。
+
+## 2026-12-30 图册照片设为定妆照
+角色卡关联图册（及图册）中已绑定角色的照片详情新增「设为定妆照」按钮：点击登记为该角色定妆照并设为主定妆，复用同一 mediaId/原图不复制，旧主定妆让位；已是主定妆时按钮禁用显示「已是她的主定妆」；成功/失败详情内内联反馈，返回角色卡定妆区立即同步，完整度按至少一张 100%。未绑定照片不显示按钮。动作 `setworkasprimaryportrait` 字段级契约见 ACTIONS.md。
