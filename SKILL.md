@@ -8,7 +8,7 @@
 
 1. **确认现状**：先看用户是否已有名为「生图工作台」的空间或同类空间。已有且是本工作台的走「更新」流程，不要新建第二个；没有才新建。
 2. **建空间**：新建全栈空间，名称「生图工作台」，slug 自定（原版为 `ti-shi-ci-ce-shi-ci-ku`，不必相同）。双入口五页：角色库（首页仪表盘/角色卡/图册）、制作台（资源与组装/词库）。无全局基底/全局当前人物，每角色独立基底。
-3. **按说明构建**：先读 `prompts/style-guide.md` 按数值定全站风格、看 `screenshots/` 实拍，再逐页读 `prompts/home.md`、`prompts/album.md`、`prompts/characters.md`、`prompts/resources.md`、`prompts/lexicon.md` 构建；数据表与 actions 按 `ACTIONS.md` 实现，名称小写无空格；总规格以 `SPEC.md` 为准，页面细节以 prompts 为准。交付前按 `prompts/visual-qa.md` 对照截图逐项验收，截图缺口页（角色卡详情/组装台展开）按 prompt 实现并标注。
+3. **按说明构建**：先读 `prompts/style-guide.md` 按数值定全站风格、看 `screenshots/` 实拍，再逐页读 `prompts/home.md`、`prompts/album.md`、`prompts/characters.md`、`prompts/resources.md`、`prompts/lexicon.md` 构建；数据表与 actions 按 `ACTIONS.md` 实现，名称小写无空格；总规格以 `SPEC.md` 为准，页面细节以 prompts 为准。交付前按 `prompts/visual-qa.md` 对照截图逐项验收，含角色卡详情/组装台展开/浅色版实拍对照。
 4. **资源库数据源**：只保留 anhao/ai-pose-gallery-zh 一家（四库 7,162），缩略图外链热链、不复制图片。安全只认原站 is_nsfw，口径按 `prompts/resources.md` 第 3 节写死。
 5. **装专业生图技能**：只装 `skills/professional_image_generation.md` 为 custom skill（单入口，试衣间/词库已并入，旧技能已删除）。技能里工作台 slug 改成本次实际 slug。
 6. **数据从空开始**：不编造角色、作品、词库试次。首页仪表盘统计为 0、无角色空状态。用户已有角色或收藏时，按用户提供的资料导入（角色卡 JSON 导入、图册新增），不自行编造。

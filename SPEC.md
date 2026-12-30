@@ -56,11 +56,11 @@
 - 词库项目角色标签 `characterTags/tagSource/tagEvidence`，可按制作角色过滤（includeUniversal），试次记录制作角色。
 - 同步状态字段与中继 actions：getAnchorSnapshot/requestSync/listSyncChanges/ackSync/applyWriteback/getMigrationStatus；未接通如实标待中继。同步保留角色账号/人设核心；新作品/新收藏变更不生成建帖任务，中继守门 hook `companion-relay-gate` 铁律不自动建帖。
 
-## 截图索引（走查实拍 2026-12-29）
+## 截图索引（走查实拍 2026-12-30，酒馆暖金现行版）
 
-01-library-home 角色库首页桌面、01-library-home-mobile 移动、01-library-home-full 全页、02-works-mobile 图册移动、03-resources-mobile 资源与组装移动（探针外链图占位）、04-lexicon-collapsed-mobile 词库收起态移动、04-lexicon-mobile 词库展开说法移动、04-lexicon-log-mobile 词库展开逐次日志移动。图册/资源/词库为2026-12-29构建审计探针点击帧（390px移动宽）。PNG 本体在 dist zip，仓库以 .png.b64 入库，还原命令见 README。
+01-library-home 角色库首页桌面暗黑（1440×900）、01-library-home-mobile 移动暗黑（390×844）、01-library-home-full 桌面首屏代替整页（审计整页与首屏同尺寸）、02-works-mobile 图册移动、03-resources-mobile 资源与组装移动（探针外链图占位）、04-lexicon-collapsed-mobile 词库收起态移动、04-lexicon-mobile 词库展开说法移动、04-lexicon-log-mobile 词库展开逐次日志移动、05-characters-mobile 角色卡详情移动、06-assemble-mobile 组装台展开移动（已选组合真实空状态）、07-library-home-light 首页桌面浅色羊皮纸、07-library-home-light-mobile 首页移动浅色。共十二帧，均为 2026-12-30 酒馆暖金现行版真实数据实拍，可对照配色/字体/卡形/信息架构，数值以本规格与 prompts/style-guide.md 为准。PNG 本体在 dist zip，仓库以 .png.b64 入库，还原命令见 README。
 
-截图缺口：现有全部实拍均为 2026-12-30 酒馆暖金换装前旧版（且 01/02 为受限瀑布流改版前），只可对照信息架构与控件位置，颜色/字体/卡形/动效一律以本规格与 prompts/style-guide.md 为准，不要照旧截图配色裁切；酒馆暖金桌面/手机/双主题实拍、角色卡详情（05-characters-mobile.png）、组装台展开态（06-assemble-mobile.png）待补拍，见 prompts/visual-qa.md，补拍后回填。`design/` 内 B 原型是设计稿不是实拍，严禁用原型图冒充实拍。
+截图说明：整页帧以桌面首屏代替、资源与组装帧外链缩略图在探针隔离环境占位（真实设备热链正常），均已在 README 截图表注明；`design/` 内 B 原型是设计稿不是实拍，严禁用原型图冒充实拍。
 
 ## W1-W4（2026-12-29）
 

@@ -13,11 +13,11 @@
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
-这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式（2026-12-30 酒馆暖金现行版：默认暗黑暖金、浅色羊皮纸、衬线、拱形金边角色牌、胶囊滑动等动效参数都在里面），并看 design/ 里 B 原型与设计说明定视觉方向；screenshots/ 八张实拍是换装前旧版，只对照信息架构与控件位置、不要照旧截图配色卡形（酒馆暖金实拍待补拍；资源页外链图在真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧技能已删除）。
+这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式（2026-12-30 酒馆暖金现行版：默认暗黑暖金、浅色羊皮纸、衬线、拱形金边角色牌、胶囊滑动等动效参数都在里面），并看 design/ 里 B 原型与设计说明定视觉方向；screenshots/ 十二张实拍为 2026-12-30 酒馆暖金现行版（桌面/手机×暗黑/浅色，含角色卡详情与组装台展开；资源页外链图在探针环境占位、真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧技能已删除）。
 
 全新安装时数据从空开始，不要编造角色和作品；我已有角色资料或收藏图会单独发给你，收到再导入。更新时不清空、不重建数据，只同步规格、界面和技能。
 
-装好了按 prompts/visual-qa.md 对照截图逐项验收（角色卡详情/组装台展开无实拍，按 prompt 实现并标注缺口），再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
+装好了按 prompts/visual-qa.md 对照截图逐项验收（含角色卡详情/组装台展开实拍），再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
 ```
 
 ## 双入口五页
@@ -43,24 +43,26 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 - [专业生图（整合精简版）](skills/professional_image_generation.md)：唯一入口。探底线目标+五项对齐+两段式推进+词库账本+六轴前沿与选项选材池+服装定义+词库收藏落点；原内衣试衣间/提示词测试词库技能已并入，旧文件保留作历史档案，不再单独调用
 
-## 截图（走查实拍 2026-12-29，酒馆暖金换装前旧版）
+## 截图（走查实拍 2026-12-30，酒馆暖金现行版）
 
-**注意：以下实拍均为 2026-12-30 换装前旧视觉，只对照信息架构与控件位置；现行颜色/字体/卡形/动效以 prompts/style-guide.md 为准，酒馆暖金桌面/手机/双主题实拍待补拍，补拍后回填本表。`design/` 原型图不是实拍。**
+**以下十二帧均为 2026-12-30 酒馆暖金现行版实拍（真实数据），可对照配色、字体、卡形与信息架构；数值以 prompts/style-guide.md 为准。`design/` 原型图不是实拍。整页帧因审计通道整页与首屏同尺寸，以桌面首屏代替并在表中注明；资源帧外链缩略图在探针隔离环境加载失败占位，真实设备热链正常。**
 
-图片以 base64 文本入库（`screenshots/*.png.b64`），还原：`base64 -d 01-library-home.png.b64 > 01-library-home.png`；zip 包内含 PNG 本体。含角色名截图按空间所有者要求原样入库。
+入库帧经 256 色量化压缩（原图在空间实拍通道，版式与配色不受影响）；图片以 base64 文本入库（`screenshots/*.png.b64`），还原：`base64 -d 01-library-home.png.b64 > 01-library-home.png`；zip 包内含 PNG 本体。含角色名截图按空间所有者要求原样入库。
 
 | 文件 | 页面 | 版式要点 |
 | :--- | :--- | :--- |
-| `01-library-home.png` | 角色库首页·桌面 | 双入口、当前基底（瀑布流改版前实拍，基底排版以 SPEC/prompts 为准，待补拍） |
-| `01-library-home-mobile.png` | 角色库首页·移动 | 胶囊导航（瀑布流改版前实拍，待补拍） |
-| `01-library-home-full.png` | 角色库首页·全页 | 整页纵向布局（瀑布流改版前实拍，待补拍） |
-| `02-works-mobile.png` | 图册·移动 | 全部/已绑定/未绑定筛选、角色角标、唤出/设基底/复制骨架/删除（瀑布流改版前实拍，图册排版以 SPEC/prompts 为准，待补拍） |
-| `03-resources-mobile.png` | 制作台资源与组装·移动 | 参考图库7,162条、角色/姿势/服装/人像/收藏五等分、底部组装条（探针环境外链图加载失败占位，真实设备正常） |
-| `04-lexicon-collapsed-mobile.png` | 词库收起态·移动 | 项目默认收起只露统计骨架、全部展开/全部收起、九维度筛选 |
-| `04-lexicon-mobile.png` | 词库展开说法·移动 | 展开候选说法、过率百分比大数字、三圆点样本进度、待测标记 |
-| `04-lexicon-log-mobile.png` | 词库展开逐次日志·移动 | 逐次日志展开、日期/结果三类/效果、收起日志 |
-| `05-characters-mobile.png` | 角色卡详情·移动 | **缺口待补拍**：左右栏/核心卡/折叠区，补拍后回填 |
-| `06-assemble-mobile.png` | 组装台展开态·移动 | **缺口待补拍**：槽位/画风/镜头/复制清单，补拍后回填 |
+| `01-library-home.png` | 角色库首页·桌面暗黑（1440×900） | 双入口金胶囊、二级标签居中带 ✦、仪表盘、五位拱形金边基底牌，脸部未被拱顶裁切 |
+| `01-library-home-mobile.png` | 角色库首页·移动暗黑（390×844） | 胶囊导航一屏点完、仪表盘、基底牌两列 |
+| `01-library-home-full.png` | 角色库首页·桌面暗黑 | 审计整页与首屏同尺寸，以桌面首屏代替（与 01 桌面帧同图） |
+| `02-works-mobile.png` | 图册·移动暗黑 | 待定收集箱（30）/正式图册（76）双页签、角色角标、选择/预览/添加到正式图册/删除 |
+| `03-resources-mobile.png` | 制作台资源与组装·移动暗黑 | 参考图库 7,162 条、角色/姿势/服装/人像/收藏五等分、底部组装条（探针环境外链图占位，真实设备正常） |
+| `04-lexicon-collapsed-mobile.png` | 词库收起态·移动暗黑 | 63 组/406 说法/456 试/待测 391、测试规矩卡、九维度筛选、默认收起 |
+| `04-lexicon-mobile.png` | 词库展开说法·移动暗黑 | 骨架条件、候选说法、过率大数字、三圆点样本进度、待测标记 |
+| `04-lexicon-log-mobile.png` | 词库展开逐次日志·移动暗黑 | 逐次日志展开、日期/结果/效果、收起日志 |
+| `05-characters-mobile.png` | 角色卡详情·移动暗黑 | 左侧头像列、Yuki 核心卡、人设/性格/说话/关系折叠区 |
+| `06-assemble-mobile.png` | 组装台展开态·移动暗黑 | 已选组合展开（真实空状态）、随机组合、组装提示词/收起（资源外链图探针占位） |
+| `07-library-home-light.png` | 角色库首页·桌面浅色羊皮纸（1440×900） | 浅色版双入口、仪表盘、拱形基底牌 |
+| `07-library-home-light-mobile.png` | 角色库首页·移动浅色羊皮纸（390×844） | 浅色版手机两列基底牌 |
 
 ## 文件清单
 
@@ -70,7 +72,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 - `ACTIONS.md` — 数据表与全部 actions 清单及语义
 - `skills/` — 专业生图最终版（旧试衣间/词库文件为档案）
 - `design/` — B 酒馆暖金原型（prototype-b-tavern.html，占位图模拟数据）与四方向设计说明（design-notes.md，档案）
-- `screenshots/` — 实拍截图 base64（换装前旧版，待补拍酒馆暖金帧）
+- `screenshots/` — 实拍截图 base64（2026-12-30 酒馆暖金现行版十二帧，含浅色版/角色卡详情/组装台展开）
 - `dist/image-workbench-skill.zip.b64` — 技能包 zip 的 base64 文本（解码还原 zip）（顶层目录 `image-workbench/`）
 
 **ZIP · SHA-256**
@@ -97,4 +99,4 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 ## 2026-12-30 双入口胶囊滑动与酒馆暖金换装
 
-顶部「角色库 / 制作台」选中胶囊共享元素滑动约 320ms（`cubic-bezier(.22,1,.36,1)`、红点常驻占位消抖动、CSS 复刻零新依赖、减动效降级、深链直接落位）；随后照 Codex 原型 B「酒馆暖金」整体换装：默认暗黑暖金（`#201412`/`#f8e5bf`/`#f1bd6d`）、浅色羊皮纸（`#f9edd6`/`#492914`/`#874615`）、衬线、拱形金边角色牌（真图不裁脸）、二级标签居中带 ✦、入场 stagger/hover/主题滑钮回弹/复制成功态/数字滚动动效，功能数据零改动。设计依据为本地 ui_design 技能（X 帖 half @halfxai 动效库选型表整合）。详见 SPEC.md 对应节与 prompts/style-guide.md；原型与设计说明在 `design/`；酒馆暖金实拍待补拍，现有 screenshots 为换装前旧版。
+顶部「角色库 / 制作台」选中胶囊共享元素滑动约 320ms（`cubic-bezier(.22,1,.36,1)`、红点常驻占位消抖动、CSS 复刻零新依赖、减动效降级、深链直接落位）；随后照 Codex 原型 B「酒馆暖金」整体换装：默认暗黑暖金（`#201412`/`#f8e5bf`/`#f1bd6d`）、浅色羊皮纸（`#f9edd6`/`#492914`/`#874615`）、衬线、拱形金边角色牌（真图不裁脸）、二级标签居中带 ✦、入场 stagger/hover/主题滑钮回弹/复制成功态/数字滚动动效，功能数据零改动。设计依据为本地 ui_design 技能（X 帖 half @halfxai 动效库选型表整合）。详见 SPEC.md 对应节与 prompts/style-guide.md；原型与设计说明在 `design/`；酒馆暖金实拍已于 2026-12-30 补拍十二帧回填 screenshots/（桌面/手机×暗黑/浅色，含角色卡详情与组装台展开；整页帧以桌面首屏代替、资源帧外链图探针占位）。
