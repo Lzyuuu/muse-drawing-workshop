@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生图工作台 · 酒馆暖金</title>
+<style>
+:root{
+ --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+ --quick:200ms;--slide:320ms;--layout:420ms;--cols:5;
+ --line:color-mix(in srgb,currentColor 16%,transparent);
+ --font:Arial,"PingFang SC","Microsoft Yahei",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px var(--font);font-variant-numeric:tabular-nums}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0;transition:transform var(--quick) var(--ease),color var(--quick)}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header,main{width:min(92%,1320px);margin:auto}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);height:82px;border-bottom:1px solid var(--line)}
+a,nav,.bar,.filters,.stats,.row,.actions{display:flex;align-items:center;gap:12px}
+a{font-size:21px;font-weight:bold;width:fit-content}
+a svg,.active,.stats strong{color:var(--accent)}
+nav{position:relative;border-radius:60px;background:var(--track);padding:4px;gap:0}
+nav:before{content:"";position:absolute;inset:4px 50% 4px 4px;background:var(--accent);border-radius:inherit;transition:transform var(--slide) var(--ease)}
+nav.right:before{transform:translateX(100%)}
+nav button{position:relative;width:112px;height:39px;font-weight:bold}
+nav [aria-pressed=true],#copy,.filters .active,.badge{background-color:var(--accent);color:var(--on)}
+nav [aria-pressed=true]{background:none}
+#theme{justify-self:end;border-radius:32px;background:var(--track);width:69px;padding:4px;display:flex}
+#theme span{display:grid;place-items:center;background:var(--panel);border-radius:50%;width:30px;height:30px;font:21px Arial;transition:transform 330ms var(--spring)}
+.dark #theme span{transform:translateX(31px)}
+main{padding:36px 0 80px}
+.bar,.row{justify-content:space-between}
+.bar{margin-bottom:26px}
+#tabs{display:flex;gap:24px}
+#tabs button{font-size:23px;font-weight:bold;opacity:.6;padding-bottom:7px;border-bottom:3px solid transparent}
+#tabs .active{opacity:1;border-color:currentColor}
+.stats{font-size:14px;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--gap)}
+article,.panel,.tile{position:relative;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)}
+article,.tile{overflow:hidden;transition:transform var(--layout) var(--ease)}
+article.chosen,.tile.active{outline:2px solid var(--accent);outline-offset:3px}
+.pick,.tile{display:block;width:100%;text-align:left}
+.art{position:relative;aspect-ratio:4/5;overflow:hidden;isolation:isolate;filter:hue-rotate(var(--h));transition:transform var(--layout) var(--ease)}
+.art i{position:absolute}
+.badge,.like{position:absolute;top:12px;left:12px;border-radius:40px;font:600 12px/28px var(--font);padding:0 10px}
+.like{left:auto;right:12px;color:white;background:#12122792;font-size:14px}
+.like[aria-pressed=true]{background:#be3153}
+.info{position:relative;padding:16px;display:grid;gap:5px}
+.info strong{font-size:22px;margin-bottom:3px}
+.info small{font-size:13px;opacity:.8}
+.filters{margin-bottom:22px;flex-wrap:wrap}
+.filters button,#copy,.actions button{background:var(--track);border-radius:var(--radius);padding:11px 17px}
+.filters small{margin-left:6px}
+.panel{padding:22px}
+.work{display:grid;grid-template-columns:1fr 320px;gap:26px;align-items:start}
+.work .grid{--cols:4}
+.tile .art{aspect-ratio:5/4}
+.tile span{display:block;padding:12px}
+textarea{width:100%;resize:vertical;min-height:105px;margin:16px 0;background:var(--bg);border:1px solid var(--line);color:inherit;font:16px/1.6 var(--font);padding:10px}
+.actions{margin-top:12px;flex-wrap:wrap;gap:6px}.actions button{padding:8px 10px;font-size:13px}
+#copy{width:100%;transition:transform var(--quick) var(--spring)}
+#copy.done{transform:scale(1.04);background:#137355;color:white}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:20px 0;border-bottom:1px solid var(--line)}
+tr>:first-child{text-align:left}
+.digit{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom}
+.digit span{display:block;line-height:1.15}
+.digit b{display:block;font-weight:inherit}
+.album .art{border-radius:var(--radius)}
+@media(hover:hover){
+ article:hover,.tile:hover{transform:translateY(-5px)}
+ article:hover .art{transform:scale(1.04)}
+ button:hover{opacity:.86}
+}
+@keyframes enter{from{opacity:0;transform:translateY(15px)}}
+@keyframes drift{to{transform:translate3d(8%,6%,0) scale(1.08)}}
+:root{--bg:#f9edd6;--ink:#492914;--accent:#874615;--panel:#fff6e4;--track:#e9d4ac;--on:#ffffff;--radius:12px;--gap:26px}
+.dark{--bg:#201412;--ink:#f8e5bf;--accent:#f1bd6d;--panel:#352019;--track:#503223;--on:#101322;}
+.art i:first-child,.art i:nth-child(2){width:34%;aspect-ratio:1;right:3%;top:10%;border-radius:50%;border:1px solid #edb56199;outline:1px solid #edb56177;outline-offset:9px}
+.art i:nth-child(2){width:17%;right:11.5%;top:29%;background:linear-gradient(#fff0ac,#ec8c33);box-shadow:0 0 42px #fe9427;outline:none}
+.art i:nth-child(n+3){inset:41% 0 0 34%;background:linear-gradient(155deg,#efa54b,#6e3017 55%);clip-path:polygon(0 50%,25% 14%,40% 40%,59% 18%,70% 34%,100% 3%,100% 100%,0 100%)}
+.art i:nth-child(4){top:48%;transform:scaleX(-1);background:#592619}.art i:nth-child(5){top:56%;background:linear-gradient(165deg,#9e5024,#241313 60%)}.art:before{content:"";position:absolute;inset:0;background:radial-gradient(#ffda8e 1px,transparent 1px) 5px 10px/69px 57px,radial-gradient(#ffda8e .7px,transparent 1px) 0 0/41px 33px}
+
+:root{--font:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+body{background:radial-gradient(ellipse at top,#f9972626,transparent 64%) fixed,var(--bg)}
+header{border-color:var(--accent)}
+.bar{display:grid;justify-items:center;justify-content:center;gap:14px}
+#tabs:before,#tabs:after{content:"✦";color:var(--accent);align-self:center}
+article{border-radius:130px 130px 12px 12px;border:1px solid var(--accent);padding:6px;box-shadow:0 14px 25px #13060030}
+article .art{border-radius:130px 130px 0 0}
+.art{background:radial-gradient(circle at 50% 40%,#cf7729,#4a2516 69%)}
+.art i:first-child{width:72%;right:14%;top:14%}.art i:nth-child(2){width:40%;right:30%;top:28%}
+.art i:nth-child(n+3){left:0;top:50%}.art i:nth-child(4){top:57%}.art i:nth-child(5){top:63%}
+.info{text-align:center;border:1px solid #b383455c}.info strong{color:var(--accent);letter-spacing:2px}
+article .like,article .badge{top:auto;bottom:143px}.like{right:14px}.badge{left:14px}
+@media(max-width:780px){article .like,article .badge{bottom:112px}}
+
+@media(max-width:1100px){.grid,.work .grid{--cols:3}.work{grid-template-columns:1fr 270px}}
+@media(max-width:780px){
+ header{height:65px;width:96%;padding:0 6px;top:0;margin:auto}
+ a{font-size:15px;gap:4px}a svg{width:21px}
+ nav button{width:65px;font-size:14px;height:34px}
+ #theme{width:51px}#theme span{width:24px;height:24px;font-size:17px}.dark #theme span{transform:translateX(19px)}
+ main{padding:24px 0 48px}.grid,.work .grid{--cols:2;gap:14px}
+ #tabs{gap:16px}#tabs button{font-size:19px}.stats{font-size:12px}
+ .bar{margin-bottom:18px}.info{padding:11px;gap:3px}.info strong{font-size:18px}.info small{font-size:12px}
+ .like,.badge{top:7px;font-size:11px;padding:0 7px}.like{right:6px}.badge{left:6px}
+ .work{display:flex;flex-direction:column-reverse;align-items:stretch;gap:18px}
+ .panel{padding:14px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ .filters button{padding:8px 2px}.filters small{display:block;margin:3px 0 0}
+ .folders{grid-template-columns:1fr 1fr}textarea{min-height:58px;margin:8px 0}
+ table{font-size:13px}
+}
+@media(max-width:400px){a svg{display:none}nav button{width:58px}.stats{gap:3px}.info small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+@media(max-width:370px){.like,.badge{padding:0 4px;font-size:10px}.like{right:6px}.badge{left:6px}.info{padding-inline:6px}}
+</style>
+<body class="dark">
+<header>
+<a href="index.html" title="返回设计方向对比"><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 1 31 9 16 17 1 9Z M1 16l4-2.2 11 6 11-6 4 2.2-15 8Z M1 23l4-2.2 11 6 11-6 4 2.2-15 8Z"/></svg><span id="title">生图工作台</span></a>
+<nav><button aria-pressed="true">角色库</button><button aria-pressed="false">制作台</button></nav>
+<button id="theme" aria-label="切换浅色与暗黑"><span></span></button>
+</header>
+<main>
+<div class="bar"><div id="tabs"></div><div class="stats"></div></div>
+<section></section>
+</main>
+<script>
+const $ = selector => document.querySelector(selector)
+const motion = () => !matchMedia('(prefers-reduced-motion:reduce)').matches
+const names = ['Yuki','小烟','楚曦','青岚','雪妮','月白','星野','绯夏','苏眠','林汐']
+const sizes = ['84 / 60 / 88','86 / 61 / 90','82 / 58 / 86','87 / 62 / 91','85 / 59 / 89']
+const kinds = ['角色','姿势','服装','人像']
+const counts = [1000,1439,3224,1499]
+const resources = [names,['回眸','倚窗','侧身','托腮','漫步','静坐','抱臂','抬头'],['白衬衫','风衣','针织衫','长裙','礼服','夹克','毛衣','和服'],['柔光','逆光','近景','侧颜','半身','特写','暖调','冷调']]
+const selected = [0,0,0,0], tabs = [0,0], likes = new Set()
+const order=[0,1,2,3]
+let domain=0, folder=0, kind=0, draft=null
+const art = i => '<div aria-hidden="true" class="art" style="--h:'+ [0,112,245,305,60,190,28,149,270,330][i%10] +'deg"><i></i><i></i><i></i><i></i><i></i></div>'
+const option = (label,i,current,action) => `<button class="${current===i?'active':''}" aria-pressed="${current===i}" onclick="${action}(${i})">${label}</button>`
+function number(value){
+ return Array.from(String(value),n=>`<span class="digit" aria-hidden="true"><span style="transform:translateY(-${n}0%)">${Array.from('0123456789',d=>'<b>'+d+'</b>').join('')}</span></span>`).join('')
+}
+function stat(n){return '<span aria-label="'+n+'">'+number(n)+'</span>'}
+function heart(i){return (likes.has(i)?'♥ ':'♡ ')+(128+i*37+Number(likes.has(i)))}
+function favorite(el,i){
+ likes.has(i)?likes.delete(i):likes.add(i)
+ el.textContent=heart(i)
+ el.setAttribute('aria-pressed',likes.has(i))
+}
+function choose(i){
+ selected[0]=i
+ draft=null
+ document.querySelectorAll('article').forEach((card,j)=>{
+  card.classList.toggle('chosen',i===j)
+  card.querySelector('.badge').hidden=i!==j
+  card.querySelector('.pick').setAttribute('aria-pressed',i===j)
+ })
+ $('.stats strong').textContent=names[i]
+}
+function characters(){
+ return '<div class="grid">'+names.map((name,i)=>`
+ <article class="${selected[0]===i?'chosen':''}">
+ <button class="pick" aria-label="设为基底 ${name}" aria-pressed="${selected[0]===i}" onclick="choose(${i})">
+ ${art(i)}<span class="badge" ${selected[0]===i?'':'hidden'}>当前基底</span>
+ <span class="info"><strong>${name}</strong><small>三围　${sizes[i%5]}</small><small>${162+i} cm　/　${47+i} kg</small></span>
+ </button>
+ <button class="like" aria-label="收藏 ${name}" aria-pressed="${likes.has(i)}" onclick="favorite(this,${i})">${heart(i)}</button>
+ </article>`).join('')+'</div>'
+}
+function album(){
+ return '<div class="filters folders">'+['待定收集箱','正式图册'].map((x,i)=>option(x,i,folder,'openFolder')).join('')+'</div><div class="grid album">'+names.slice(0,folder?10:6).map((_,i)=>art(i+folder*4)).join('')+'</div>'
+}
+function openFolder(i){folder=i;render()}
+function filter(i){kind=i;render()}
+function selectItem(i){selected[kind]=i;draft=null;render(false)}
+function work(){
+ return '<div class="filters">'+kinds.map((x,i)=>option('<span>'+x+'</span><small>'+counts[i]+'</small>',i,kind,'filter')).join('')+
+ '</div><div class="work"><div class="grid">'+resources[kind].map((x,i)=>`<button class="tile ${selected[kind]===i?'active':''}" onclick="selectItem(${i})">${art(i+kind)}<span>${x}</span></button>`).join('')+
+ '</div><div class="panel"><h3>组装台</h3><small>点击置顶或拖动排序，调整后重组提示词</small><div class="actions">'+order.map(i=>`<button draggable="true" data-id="${i}" title="点击置顶或拖动排序" onclick="moveToken(${i},0)" ondragstart="event.dataTransfer.setData('text/plain',this.dataset.id)" ondragover="event.preventDefault()" ondrop="event.preventDefault();moveToken(Number(event.dataTransfer.getData('text/plain')),order.indexOf(${i}))">↕ ${resources[i][selected[i]]}</button>`).join('')+
+ '</div><textarea rows="2" aria-label="提示词" oninput="draft=this.value"></textarea><button id="copy" onclick="copyPrompt(this)" aria-live="polite">复制</button></div></div>'
+}
+function promptText(){
+ return order.map(i=>resources[i][selected[i]]).join(', ')
+}
+function moveToken(id,target){
+ const from=order.indexOf(id)
+ if(from<0||from===target)return
+ const nodes=Array.from($('.actions').children)
+ const positions=nodes.map(el=>el.getBoundingClientRect())
+ order.splice(target,0,order.splice(from,1)[0])
+ order.forEach(i=>$('.actions').append(nodes.find(el=>Number(el.dataset.id)===i)))
+ nodes.forEach((el,i)=>{
+  el.getAnimations().forEach(a=>a.cancel())
+  const rect=el.getBoundingClientRect()
+  const x=positions[i].left-rect.left,y=positions[i].top-rect.top
+  if(motion())el.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],
+    {duration:360,easing:'cubic-bezier(.22,1,.36,1)'})
+ })
+ draft=null
+ $('textarea').value=promptText()
+}
+async function copyPrompt(btn){
+ const field=$('textarea')
+ let ok=false
+ try{await navigator.clipboard.writeText(field.value);ok=true}
+ catch{field.select();try{ok=document.execCommand('copy')}catch{}}
+ btn.textContent=ok?'✓ 已复制':'请手动复制'
+ btn.classList.toggle('done',ok)
+ clearTimeout(btn.timer)
+ btn.timer=setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done')},1500)
+}
+function words(){
+ return '<div class="panel"><table><thead><tr><th>项目</th><th>试次</th><th>过次</th><th>过率</th></tr></thead><tbody>'+
+ [['雪夜人像',250,210],['青岚 · 春日',120,96],['暖光室内',80,60],['夏日街景',200,182]].map(([x,t,p])=>`<tr><td>${x}</td><td>${stat(t)}</td><td>${stat(p)}</td><td>${stat(Math.round(p/t*100))}%</td></tr>`).join('')+'</tbody></table></div>'
+}
+function switchTab(i){if(i!==tabs[domain]){tabs[domain]=i;render()}}
+function render(animate=true){
+ const tab=tabs[domain]
+ $('#tabs').innerHTML=(domain?['资源','词库']:['角色','图册']).map((x,i)=>option(x,i,tab,'switchTab')).join('')
+ $('.stats').innerHTML=domain?(tab?'项目 '+stat(4):'资源 '+stat(7162)):(tab?'图片 '+stat(folder?10:6):'角色 '+stat(1000)+'　基底 <strong>'+names[selected[0]]+'</strong>')
+ $('section').innerHTML=[[characters,album],[work,words]][domain][tab]()
+ if($('textarea')) $('textarea').value=draft??promptText()
+ if(!motion()||!animate)return
+ const easing='cubic-bezier(.22,1,.36,1)'
+ document.querySelectorAll('article,.tile,.album .art,.panel').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,8)*32,easing,fill:'backwards'}))
+ document.querySelectorAll('.digit span').forEach(el=>el.animate([{transform:'translateY(0)'},{transform:el.style.transform}],{duration:500,easing}))
+}
+document.querySelectorAll('nav button').forEach((btn,i)=>btn.onclick=()=>{
+ if(domain===i)return
+ domain=i
+ $('nav').classList.toggle('right',!!i)
+ document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+ scrollTo(0,0)
+ render()
+})
+function theme(){
+ const dark=document.body.classList.contains('dark')
+ $('#theme span').textContent=dark?'☾':'☀'
+ $('#theme').setAttribute('aria-pressed',dark)
+}
+$('#theme').onclick=()=>{document.body.classList.toggle('dark');theme()}
+theme()
+render()
+
+</script>
+</body></html>

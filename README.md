@@ -13,7 +13,7 @@
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
-这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式，并看 screenshots/ 八张实拍截图定 UI（角色库首页桌面/移动/整页、图册、资源与组装、词库收起态/展开说法/展开逐次日志，照截图版式复刻；资源页外链图在真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧技能已删除）。
+这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式（2026-12-30 酒馆暖金现行版：默认暗黑暖金、浅色羊皮纸、衬线、拱形金边角色牌、胶囊滑动等动效参数都在里面），并看 design/ 里 B 原型与设计说明定视觉方向；screenshots/ 八张实拍是换装前旧版，只对照信息架构与控件位置、不要照旧截图配色卡形（酒馆暖金实拍待补拍；资源页外链图在真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧技能已删除）。
 
 全新安装时数据从空开始，不要编造角色和作品；我已有角色资料或收藏图会单独发给你，收到再导入。更新时不清空、不重建数据，只同步规格、界面和技能。
 
@@ -43,7 +43,9 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 - [专业生图（整合精简版）](skills/professional_image_generation.md)：唯一入口。探底线目标+五项对齐+两段式推进+词库账本+六轴前沿与选项选材池+服装定义+词库收藏落点；原内衣试衣间/提示词测试词库技能已并入，旧文件保留作历史档案，不再单独调用
 
-## 截图（走查实拍 2026-12-29）
+## 截图（走查实拍 2026-12-29，酒馆暖金换装前旧版）
+
+**注意：以下实拍均为 2026-12-30 换装前旧视觉，只对照信息架构与控件位置；现行颜色/字体/卡形/动效以 prompts/style-guide.md 为准，酒馆暖金桌面/手机/双主题实拍待补拍，补拍后回填本表。`design/` 原型图不是实拍。**
 
 图片以 base64 文本入库（`screenshots/*.png.b64`），还原：`base64 -d 01-library-home.png.b64 > 01-library-home.png`；zip 包内含 PNG 本体。含角色名截图按空间所有者要求原样入库。
 
@@ -67,12 +69,13 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 - `SPEC.md` — 总规格
 - `ACTIONS.md` — 数据表与全部 actions 清单及语义
 - `skills/` — 专业生图最终版（旧试衣间/词库文件为档案）
-- `screenshots/` — 实拍截图 base64
+- `design/` — B 酒馆暖金原型（prototype-b-tavern.html，占位图模拟数据）与四方向设计说明（design-notes.md，档案）
+- `screenshots/` — 实拍截图 base64（换装前旧版，待补拍酒馆暖金帧）
 - `dist/image-workbench-skill.zip.b64` — 技能包 zip 的 base64 文本（解码还原 zip）（顶层目录 `image-workbench/`）
 
 **ZIP · SHA-256**
 
-`b1812deaf8775d6fcec80ed0366b9901bcfe9722e1a7140b609d5248c22a41ba`
+解码还原 zip 后自行 `sha256sum` 核对（哈希不写死在包内 README，避免自引用不一致）
 
 ## 维护约定
 
@@ -91,3 +94,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 ## 2026-12-30 双淫乱度、退档保发与资源真选强校验
 伴侣每角色淫乱度拆发图/聊天双滑杆独立调（旧值迁移同值）；主动生图被拦换说法重试、仍不行逐档降发图尺度退档保发并记 degradeSteps；姿势/服装必须 browseResources 真挑+assemblePrompt 真组装、引用与成图一致才 verified，占位引用不算。详见 SPEC.md 与 ACTIONS.md 对应节。
+
+## 2026-12-30 双入口胶囊滑动与酒馆暖金换装
+
+顶部「角色库 / 制作台」选中胶囊共享元素滑动约 320ms（`cubic-bezier(.22,1,.36,1)`、红点常驻占位消抖动、CSS 复刻零新依赖、减动效降级、深链直接落位）；随后照 Codex 原型 B「酒馆暖金」整体换装：默认暗黑暖金（`#201412`/`#f8e5bf`/`#f1bd6d`）、浅色羊皮纸（`#f9edd6`/`#492914`/`#874615`）、衬线、拱形金边角色牌（真图不裁脸）、二级标签居中带 ✦、入场 stagger/hover/主题滑钮回弹/复制成功态/数字滚动动效，功能数据零改动。设计依据为本地 ui_design 技能（X 帖 half @halfxai 动效库选型表整合）。详见 SPEC.md 对应节与 prompts/style-guide.md；原型与设计说明在 `design/`；酒馆暖金实拍待补拍，现有 screenshots 为换装前旧版。

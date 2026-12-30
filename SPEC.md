@@ -4,8 +4,8 @@
 
 ## 整体 UI
 
-- 双主题：默认浅色（白底、浅灰圆角大卡、黑主按钮、红小徽标）；暗黑（近黑底、深海军蓝导航、深灰大卡、白字、红徽标、绿色安全徽标、白主按钮）。顶部太阳/月亮切换，持久化，首次跟随系统。
-- 导航：顶部双入口大胶囊（角色库/制作台，图标+文字，选中黑底白字带红点、未选中浅灰底灰字，右侧圆形主题按钮）+ 二级文字标签行（角色库：首页/角色卡/图册；制作台：资源与组装/词库，选中黑描边胶囊）；不用底部导航（会被宿主 App 底栏挡）。数值见 prompts/style-guide.md。手机网页端底部遮挡走宿主 `--bottom-padding` 变量避让（内容区与置底元素按该变量留白），App 客户端不受影响、布局不变。
+- 双主题酒馆暖金（2026-12-30 换装现行，取代旧浅灰工具风）：默认暗黑（底 `#201412`、字 `#f8e5bf`、金 `#f1bd6d`、卡面 `#352019`、次面 `#503223`、静止烛光径向背景）；浅色羊皮纸（底 `#f9edd6`、字 `#492914`、金 `#874615`、卡面 `#fff6e4`、次面 `#e9d4ac`）。衬线栈 Georgia,"Songti SC","Noto Serif CJK SC",serif。顶部太阳/月亮滑钮切换，持久化记忆。数值与动效见 prompts/style-guide.md。
+- 导航：顶部双入口大胶囊（角色库/制作台，图标+文字，选中金底深字带红点、未选中次面底次字，右侧主题滑钮）+ 二级标签居中带 ✦ 装饰（角色库：首页/角色卡/图册；制作台：资源与组装/词库，选中金字下划线，统计居中在标签下）；不用底部导航（会被宿主 App 底栏挡）。手机网页端底部遮挡走宿主 `--bottom-padding` 变量避让（内容区与置底元素按该变量留白），App 客户端不受影响、布局不变。
 - 页面内不放空间标题行，直接从胶囊标签开始。启动兜底提示 + 分区错误边界（保留导航+重新加载）。
 
 ## 首页（角色库仪表盘）
@@ -60,7 +60,7 @@
 
 01-library-home 角色库首页桌面、01-library-home-mobile 移动、01-library-home-full 全页、02-works-mobile 图册移动、03-resources-mobile 资源与组装移动（探针外链图占位）、04-lexicon-collapsed-mobile 词库收起态移动、04-lexicon-mobile 词库展开说法移动、04-lexicon-log-mobile 词库展开逐次日志移动。图册/资源/词库为2026-12-29构建审计探针点击帧（390px移动宽）。PNG 本体在 dist zip，仓库以 .png.b64 入库，还原命令见 README。
 
-截图缺口：01 首页三帧与 02 图册帧为受限瀑布流改版前实拍（旧裁切版式），新版帧待补拍，补拍前基底/图册排版以本规格与 prompts 文字为准、不要照旧截图裁切；角色卡详情（05-characters-mobile.png）、组装台展开态（06-assemble-mobile.png）、暗黑主题帧亦尚无实拍，见 prompts/visual-qa.md，补拍后回填。
+截图缺口：现有全部实拍均为 2026-12-30 酒馆暖金换装前旧版（且 01/02 为受限瀑布流改版前），只可对照信息架构与控件位置，颜色/字体/卡形/动效一律以本规格与 prompts/style-guide.md 为准，不要照旧截图配色裁切；酒馆暖金桌面/手机/双主题实拍、角色卡详情（05-characters-mobile.png）、组装台展开态（06-assemble-mobile.png）待补拍，见 prompts/visual-qa.md，补拍后回填。`design/` 内 B 原型是设计稿不是实拍，严禁用原型图冒充实拍。
 
 ## W1-W4（2026-12-29）
 
@@ -95,3 +95,21 @@
 - 双淫乱度：伴侣每角色拆发图淫乱度 photoLewdness（只定拍照衣服/姿势/表情/主动发图行为）与聊天淫乱度 chatLewdness（只定私信语气与动态/私信文案语言），各 0/25/50/75/100 五档独立滑杆、互不影响（图可保守话可极限，反之亦然）；旧 lewdness 迁移为两值同值（无旧值默认 50）并保留为发图档兼容镜像。工作台侧拍照派发只读发图档挑姿势/服装与选说法，文案尺度不进组装。
 - 退档保发：主动动态/私信生图被拦或自查不合格，先按专业生图判输入/出图拦截、当前发图档内换说法单变量重试（每档最多额外 3 次、记账词库）；仍不行逐档降发图尺度（100→75→50→25→0 组合）继续重试直至出图发布/发送，不因被拦报错无动态；只有降到最低档仍硬拦截才如实回写失败。退档只降发图尺度组合，锁人/基底/身材双写不缩水/自查永不降，聊天档文案不受影响。证据记 degradeSteps[{from,to,reason}]、targetPhotoLewdness、finalPhotoLewdness，retries 如实计数（上限放宽至 30），降档不冒充原档。
 - 资源真选强校验：伴侣拍照必须 browseResources 真挑姿势+服装各一、assemblePrompt(mode=character-card) 真组装；shootingEvidence.resourceRefs 须同时含 pose 与 costume 两类且标题为真条目标题（泛称占位如「春季穿搭参考」不算），并带 resourceSelection{browsed,assembled,assemblyId（组装回执标识，无则如实留空接受未核验）,poseRef,costumeRef,matchesImage,matchNote}，poseRef/costumeRef 须与 resourceRefs 对应条目对得上、matchesImage 确认引用与成图一致，服务端才判 verified=true，否则 verified=false 并给 unverifiedReason。旧帖证据不回填。
+
+## 2026-12-30 双入口胶囊滑动与酒馆暖金换装（现行）
+
+设计依据：本地技能 ui_design（整合 X 帖 half @halfxai 开源 UI 动效库选型表：Liquid Glass / Motion / NumberFlow / dnd kit / Animate UI / React Bits / Magic UI / Bézier Easing，按场景选库、给具体参考、一次只加一处、调优缓动）。两处改版均已落地验收，功能与数据零改动（actions/schema/数据未动，现有控件一个不丢）。
+
+### 1. 顶部双入口胶囊滑动
+- 选中金胶囊作为共享元素在「角色库 / 制作台」两按钮间滑动，约 320ms，`cubic-bezier(.22,1,.36,1)`，几乎无回弹；图标+文字在胶囊之上，文字颜色同步过渡；未选中按钮次面底。
+- 红点常驻占位、只变透明度，消除旧版红点条件渲染导致的按钮宽度变化与邻居抖动；红点指示保留。
+- 实现取舍：核对 Motion 后其 layout 功能约 34kB，只为一颗胶囊不划算，CSS transform 等效复刻、零新依赖（单点小动效先估引库体积，CSS 能等效就不引）。
+- 降级与保留：`prefers-reduced-motion` 瞬间切换；首屏/`?tab=` 深链直接落位不播入场滑动；动画中途反向连点从当前位置平滑接续不瞬移不遮挡；lastSub 记忆（切回某域回到其上次二级页）、`aria-pressed`/`aria-label`、键盘焦点可见、header sticky 不变。
+
+### 2. 照原型 B「酒馆暖金」整体换装
+- 原型与设计说明收入 `design/`（prototype-b-tavern.html + design-notes.md，原型为 CSS 占位图模拟数据，不是实拍）；现行数值以 prompts/style-guide.md 为准。
+- 双主题：默认暗黑暖金（bg `#201412` / ink `#f8e5bf` / accent `#f1bd6d` / panel `#352019` / track `#503223`，静止烛光径向背景），浅色羊皮纸（bg `#f9edd6` / ink `#492914` / accent `#874615` / panel `#fff6e4` / track `#e9d4ac`），主题 localStorage 记忆保留；衬线栈 Georgia,"Songti SC","Noto Serif CJK SC",serif。
+- 角色卡与首页基底卡：拱形金边牌（顶部圆角 130px、底部 12px、6px 内框、信息居中、名字金色 2px 字距）；真图 `object-position` 靠上留脸部安全区、基底图 `object-contain` 不裁图、基底徽章与收藏按钮在拱顶下方不重叠窄屏不拉长；图册/资源卡小圆角金边不硬裁图。
+- 二级标签居中带 ✦、统计居中在标签下；网格间距桌面 26px、手机 14px 两列；底部组装条保留换金边（不照原型改无底栏），内容区底部避让不遮挡。
+- 动效（CSS/WAAPI 复刻未引新库，只动 transform/opacity，减动效全降级）：胶囊滑动换金色（上节）；列表入场 stagger 420ms/每项错开 32ms/延迟封顶 256ms、只动画首屏约 9 项；卡片 hover 上移 5px+图放大 1.04（420ms）；主题滑钮 330ms 回弹；复制成功放大 1.04+✓ 停留 1500ms、失败如实提示；统计与词库数字逐位滚动 500ms、后缀对齐。
+- 验收记录：桌面+手机×双主题截图，真实定妆照拱顶不裁脸、徽章不重叠，图册双页签/资源四库筛选计数/词库统计实测，无横向溢出无控制台错误；复制成功态经源码审查（实点待补），资源外链图审计隔离环境占位、真实设备正常。
