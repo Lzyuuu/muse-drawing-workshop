@@ -113,3 +113,13 @@
 - 二级标签居中带 ✦、统计居中在标签下；网格间距桌面 26px、手机 14px 两列；底部组装条保留换金边（不照原型改无底栏），内容区底部避让不遮挡。
 - 动效（CSS/WAAPI 复刻未引新库，只动 transform/opacity，减动效全降级）：胶囊滑动换金色（上节）；列表入场 stagger 420ms/每项错开 32ms/延迟封顶 256ms、只动画首屏约 9 项；卡片 hover 上移 5px+图放大 1.04（420ms）；主题滑钮 330ms 回弹；复制成功放大 1.04+✓ 停留 1500ms、失败如实提示；统计与词库数字逐位滚动 500ms、后缀对齐。
 - 验收记录：桌面+手机×双主题截图，真实定妆照拱顶不裁脸、徽章不重叠，图册双页签/资源四库筛选计数/词库统计实测，无横向溢出无控制台错误；复制成功态经源码审查（实点待补），资源外链图审计隔离环境占位、真实设备正常。
+
+## 主动找你强制技能 companion_proactive（2026-12-30，现行，工作台配合）
+
+伴侣空间主动动态、主动私信、私信发图、新拍素材唯一入口为 custom skill `companion_proactive`（副本见 `skills/companion_proactive/SKILL.md`，与专业生图一并装为 custom skill）。执行前必须先读该技能与专业生图整合精简版，没读不许派发、不许生图、不许回写。流程：定时检查按黏人度/时段/日上限触发 → 伴侣空间生成任务 → 中继领取 → 按技能执行 → 证据齐全才回写。动态角色自发，收藏绝不自动同步动态。拍照铁律：她决定拍什么（人设/轨迹/动态倾向、绝不 OOC），角色卡锚点+她自己的基底锁人，身材厘米+罩杯双写不缩水，资源库真挑姿势+服装、assemblePrompt 真组装并留组装回执，查词库高过率说法，发图淫乱度管衣服姿势表情、聊天淫乱度管文案语气，文案近 5 条查重。
+
+工作台配合契约：`assembleprompt` 每次真组装返回组装回执 `assemblyId`（非空、每次调用唯一）与 references 回显，派发方记入 `shootingEvidence.resourceSelection.assemblyId`；`recordtrial` 返回试次回执 id，派发方记入 `shootingEvidence.lexiconTrial={recorded:true,projectId,candidateId,trialId}`。无回执不许编造，证据不齐伴侣侧打回。
+
+退档口径（统一，2026-12-30 现行）：被拦先判输入拦截还是出图拦截，按词库换说法、单变量真试生成；每次尝试如实计入 `retries` 并当次记词库试次。当前发图档内换说法仍不行，才逐档降发图尺度 100→75→50→25→0（起始档以下依次退），每退一档必须在该档真试生成，聊天档文案语气不变；某档成功即按该档发送保发、不宣称达到原档，最低档仍失败才回写失败。`degradeSteps` 按顺序记每次真退到的档（如 [75,50]，未退档 []），且必须与 `retries` 对齐：退档链非空则 retries>=len(degradeSteps)，retries=0 时 degradeSteps 必须为 []，degradeSteps 严格递减且均低于目标 photoLewdness；禁止预判降档（未真试就降）、禁止 retries 记 0 却写退档链。全部额外重试上限 30。身材收档/缩水判不合格不走退档保发：在同档换服装/构图重试身材量感，不许降档凑数发送。
+
+证据门槛（缺一打回，2026-12-30 现行，覆盖此前「自发带图无证据标未核验照发」对新主动带图的处理）：主动动态/主动私信带图/私信发图/新拍素材回写时，`shootingEvidence` 必须同时齐全——①组装回执 `resourceSelection.assemblyId` 非空（工作台 assemblePrompt 真组装返回的回执标识）；②资源引用两类真标题：`resourceRefs` 同时含 pose 与 costume 真选条目（真标题、非占位/泛称），`resourceSelection.pose/costume` 与之对应且 `matchesImage=true`（引用与成图一致）；③词库试次记录 `lexiconTrial={recorded:true,projectId,candidateId,trialId}`（本次生成/被拦已当次记入工作台词库，id 以工作台回执为准）；④`retries` 与 `degradeSteps` 对齐（见退档口径）；⑤自查四项 `selfCheck` 全 true（含身材量感 bodyVolumeOk）且 `anchorLocked=true`、文案查重 `captionDedup.checkedAgainst>=1`。任一缺失/占位/不对齐，服务端拒绝本次发帖/发图回写并返回缺项原因（不建帖、不落带图消息、不标 job 成功），执行者补齐证据或重做后再交，不拿缩水图/旧图冒充合格。verified 仍服务端判定，齐全才 true。旧帖/旧消息不回填不追溯；本人代发/manual、纯文字私信不受门槛影响。

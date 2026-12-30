@@ -10,7 +10,7 @@
 2. **建空间**：新建全栈空间，名称「生图工作台」，slug 自定（原版为 `ti-shi-ci-ce-shi-ci-ku`，不必相同）。双入口五页：角色库（首页仪表盘/角色卡/图册）、制作台（资源与组装/词库）。无全局基底/全局当前人物，每角色独立基底。
 3. **按说明构建**：先读 `prompts/style-guide.md` 按数值定全站风格、看 `screenshots/` 实拍，再逐页读 `prompts/home.md`、`prompts/album.md`、`prompts/characters.md`、`prompts/resources.md`、`prompts/lexicon.md` 构建；数据表与 actions 按 `ACTIONS.md` 实现，名称小写无空格；总规格以 `SPEC.md` 为准，页面细节以 prompts 为准。交付前按 `prompts/visual-qa.md` 对照截图逐项验收，含角色卡详情/组装台展开/浅色版实拍对照。
 4. **资源库数据源**：只保留 anhao/ai-pose-gallery-zh 一家（四库 7,162），缩略图外链热链、不复制图片。安全只认原站 is_nsfw，口径按 `prompts/resources.md` 第 3 节写死。
-5. **装专业生图技能**：只装 `skills/professional_image_generation.md` 为 custom skill（单入口，试衣间/词库已并入，旧技能已删除）。技能里工作台 slug 改成本次实际 slug。
+5. **装技能**：装 `skills/professional_image_generation.md` 为 custom skill（生图单入口，试衣间/词库已并入，旧技能已删除），技能里工作台 slug 改成本次实际 slug；另装 `skills/companion_proactive/` 为 custom skill `companion_proactive`（主动动态/主动私信/私信发图/新拍素材唯一入口，执行前必读它与专业生图，证据门槛缺一打回、退档真试口径见 SPEC.md 同名节）。
 6. **数据从空开始**：不编造角色、作品、词库试次。首页仪表盘统计为 0、无角色空状态。用户已有角色或收藏时，按用户提供的资料导入（角色卡 JSON 导入、图册新增），不自行编造。
 7. **自检**：按下方验收清单逐项核对，修完再交付。交付时告诉用户：空间在哪、双入口五页各干什么、怎么收藏第一张图、怎么唤出。
 
@@ -18,7 +18,7 @@
 
 1. 保留全部已有数据：角色卡、图册、词库项目/候选/试次、资源收藏、各角色当前基底，一个都不能丢。更新只改界面与逻辑，不重建数据表、不清数据。
 2. 对照本包 prompts 与 SPEC 找差异，逐分区小步修改；改 UI 前分清是改整个工作台还是只改某个分区，不扩大范围。
-3. 专业生图技能同步更新为本包版本（保留用户本地已改的口令、角色名等个性化内容，冲突时问用户）。
+3. 专业生图与 companion_proactive 技能同步更新为本包版本（保留用户本地已改的口令、角色名等个性化内容，冲突时问用户）。
 4. 更新后跑验收清单，重点核对数据条数与更新前一致。
 
 ## 使用约定（装好后长期有效）
@@ -74,3 +74,8 @@
 ## assemblePrompt 引用回显验收（2026-12-29，现行）
 - [ ] assemblePrompt pose/costume 槽带 externalKey 调用，references 每项回显 resourceId（number|null）与 externalKey；不带新字段旧调用照常返回
 - [ ] 伴侣拍照引用记录：references 回显可直接组装 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间；同步白名单仍无身材数字/骨架/口令/路径
+
+## 主动找你强制技能验收（2026-12-30，现行）
+- [ ] companion_proactive 已装为 custom skill 且能被搜到；主动任务执行前先读它与专业生图
+- [ ] assembleprompt 每次返回非空唯一 assemblyId，recordtrial 返回 trialId 回执，可组装 shootingEvidence.resourceSelection.assemblyId 与 lexiconTrial
+- [ ] 证据门槛/退档口径与伴侣仓库一致：缺一打回、retries 与 degradeSteps 对齐、禁止预判降档、身材收档同档重试

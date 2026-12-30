@@ -36,3 +36,8 @@
 ## assemblePrompt 引用回显验收（2026-12-29，现行）
 - [ ] assemblePrompt 带 externalKey 的 pose/costume 槽调用，references 回显 resourceId/externalKey 与传入一致；旧调用不带新字段照常返回 null/""
 - [ ] references 回显可组装伴侣 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）；同步白名单无身材数字/骨架/口令/路径
+
+## 主动找你强制技能验收（2026-12-30，现行）
+- [ ] companion_proactive 技能副本在包内且可装为 custom skill
+- [ ] assembleprompt 两次调用 assemblyId 非空且不同；recordtrial 返回 trialId
+- [ ] 证据门槛字段（assemblyId/lexiconTrial/retries-degradeSteps 对齐）与伴侣仓库规格一致

@@ -1,0 +1,8 @@
+name: "companion_proactive"
+title: "伴侣主动找你（强制指导）"
+description: "伴侣空间主动动态/主动私信/私信发图唯一入口：执行前必读本技能与专业生图，角色卡锁人、资源库真组装、双淫乱档、被拦换说法真试逐档退档保发、证据门槛缺一打回。"
+category: "Creation"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

@@ -36,3 +36,8 @@
 组装槽位增 externalKey（trim、max200、默认""，与 resourceId 并列）：browseResources 条目用 externalKey、收藏用数字 resourceId 标识参考。assemblePrompt 返回 references 每项回显 resourceId（number|null）与 externalKey（string）取自对应 slot，旧调用兼容。伴侣拍照派发（shootingInstruction）挑姿势服装组装后，把 references 回显记入 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）回写伴侣空间；身材数字只在工作台锚点/提示词，不随引用进伴侣空间。
 
 验收：带 externalKey 的 pose/costume 槽调用 references 回显正确；不带新字段旧调用照常。
+
+## 主动找你强制技能与组装回执（2026-12-30，现行）
+主动拍照执行前必读 companion_proactive 技能与专业生图。assemblePrompt 每次真组装返回非空唯一 `assemblyId` 组装回执，派发方记入 shootingEvidence.resourceSelection.assemblyId；资源引用两类真标题且与成图一致（matchesImage）才过证据门槛，缺一伴侣侧打回。
+
+退档口径（统一，2026-12-30 现行）：被拦先判输入拦截还是出图拦截，按词库换说法、单变量真试生成；每次尝试如实计入 `retries` 并当次记词库试次。当前发图档内换说法仍不行，才逐档降发图尺度 100→75→50→25→0（起始档以下依次退），每退一档必须在该档真试生成，聊天档文案语气不变；某档成功即按该档发送保发、不宣称达到原档，最低档仍失败才回写失败。`degradeSteps` 按顺序记每次真退到的档（如 [75,50]，未退档 []），且必须与 `retries` 对齐：退档链非空则 retries>=len(degradeSteps)，retries=0 时 degradeSteps 必须为 []，degradeSteps 严格递减且均低于目标 photoLewdness；禁止预判降档（未真试就降）、禁止 retries 记 0 却写退档链。全部额外重试上限 30。身材收档/缩水判不合格不走退档保发：在同档换服装/构图重试身材量感，不许降档凑数发送。
