@@ -88,3 +88,6 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 ## 2026-12-30 图册照片设为定妆照
 角色卡关联图册照片详情可一键「设为定妆照」设为主定妆（动作 `setworkasprimaryportrait`，契约见 ACTIONS.md，UI 见 prompts/album.md）。
+
+## 2026-12-30 双淫乱度、退档保发与资源真选强校验
+伴侣每角色淫乱度拆发图/聊天双滑杆独立调（旧值迁移同值）；主动生图被拦换说法重试、仍不行逐档降发图尺度退档保发并记 degradeSteps；姿势/服装必须 browseResources 真挑+assemblePrompt 真组装、引用与成图一致才 verified，占位引用不算。详见 SPEC.md 与 ACTIONS.md 对应节。

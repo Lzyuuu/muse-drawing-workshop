@@ -90,3 +90,8 @@
 
 ## 2026-12-30 图册照片设为定妆照
 角色卡关联图册（及图册）中已绑定角色的照片详情新增「设为定妆照」按钮：点击登记为该角色定妆照并设为主定妆，复用同一 mediaId/原图不复制，旧主定妆让位；已是主定妆时按钮禁用显示「已是她的主定妆」；成功/失败详情内内联反馈，返回角色卡定妆区立即同步，完整度按至少一张 100%。未绑定照片不显示按钮。动作 `setworkasprimaryportrait` 字段级契约见 ACTIONS.md。
+
+## 2026-12-30 双淫乱度、退档保发与资源真选强校验（伴侣侧现行，工作台配合）
+- 双淫乱度：伴侣每角色拆发图淫乱度 photoLewdness（只定拍照衣服/姿势/表情/主动发图行为）与聊天淫乱度 chatLewdness（只定私信语气与动态/私信文案语言），各 0/25/50/75/100 五档独立滑杆、互不影响（图可保守话可极限，反之亦然）；旧 lewdness 迁移为两值同值（无旧值默认 50）并保留为发图档兼容镜像。工作台侧拍照派发只读发图档挑姿势/服装与选说法，文案尺度不进组装。
+- 退档保发：主动动态/私信生图被拦或自查不合格，先按专业生图判输入/出图拦截、当前发图档内换说法单变量重试（每档最多额外 3 次、记账词库）；仍不行逐档降发图尺度（100→75→50→25→0 组合）继续重试直至出图发布/发送，不因被拦报错无动态；只有降到最低档仍硬拦截才如实回写失败。退档只降发图尺度组合，锁人/基底/身材双写不缩水/自查永不降，聊天档文案不受影响。证据记 degradeSteps[{from,to,reason}]、targetPhotoLewdness、finalPhotoLewdness，retries 如实计数（上限放宽至 30），降档不冒充原档。
+- 资源真选强校验：伴侣拍照必须 browseResources 真挑姿势+服装各一、assemblePrompt(mode=character-card) 真组装；shootingEvidence.resourceRefs 须同时含 pose 与 costume 两类且标题为真条目标题（泛称占位如「春季穿搭参考」不算），并带 resourceSelection{browsed,assembled,assemblyId（组装回执标识，无则如实留空接受未核验）,poseRef,costumeRef,matchesImage,matchNote}，poseRef/costumeRef 须与 resourceRefs 对应条目对得上、matchesImage 确认引用与成图一致，服务端才判 verified=true，否则 verified=false 并给 unverifiedReason。旧帖证据不回填。

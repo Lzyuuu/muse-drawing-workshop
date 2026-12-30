@@ -54,3 +54,8 @@
 ## 2026-12-30 图册照片设为定妆照
 - `setworkasprimaryportrait`：入参只传 `{workId}`，角色由作品绑定推导，不传 characterId。已绑定作品登记为该角色定妆照并设为主定妆，复用同一 mediaId 与同一原图对象不复制字节，条目 id `portrait-work-<workId>`，旧主定妆自动让位；不动头像、当前基底、图册条目与口令。
 - 出参含 `alreadyPrimary`（重复设置幂等 true、不新增条目）、`portraitCount`、`imageCompletenessPct`（N>=1 为 100，否则 0）。未绑定作品服务端如实报错、不建条目。
+
+## 2026-12-30 双淫乱度、退档保发与资源真选强校验（伴侣 actions 契约）
+- 伴侣 `updateproactive` 独立保存 `photoLewdness`/`chatLewdness`（各 0-100 五档语义）；单独传旧 `lewdness` 时两档同设，`getproactive`/私信上下文回两档数值+标签，`lewdness` 为发图档镜像。拍照指令只读发图档、私信语气与文案只读聊天档。
+- 伴侣 shootingEvidence 新增 `resourceSelection{browsed,assembled,assemblyId,poseRef,costumeRef,matchesImage,matchNote}`、`targetPhotoLewdness`、`finalPhotoLewdness`、`degradeSteps[{from,to,reason}]`；`retries` 上限 30。verified 服务端强校验：锚点锁定+自查四项+resourceRefs 含 pose/costume 两类真标题引用（泛称占位判未核验）+resourceSelection 齐全且 matchesImage=true+文案查重，未达标给 unverifiedReason；旧帖不回填。
+- 被拦退档保发为派发指令逻辑（换说法重试→逐档降发图尺度→最低档仍硬拦截才回写失败并带 degradeSteps），工作台 browseResources/assemblePrompt 语义不变，派发方须真调用并记录引用与组装回执标识。
