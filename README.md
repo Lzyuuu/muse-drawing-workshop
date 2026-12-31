@@ -4,22 +4,24 @@
 
 空间源码由 Muse 构建系统托管、无法直接导出，本仓库保存完整规格：每分区一份详细构建说明、风格指南、数据模型与接口清单、专业生图技能、实拍截图。其他 Muse 照此即可建出同款空间。
 
-2026-12-31 角色库列表/详情已同步为「绘梦酒馆 THE MUSE TAVERN」双列拱门封面与一页总览：现行界面和一览七槽契约以 [SPEC.md](SPEC.md)、[ACTIONS.md](ACTIONS.md) 为准，视觉母版为 [design/prototype-single.html](design/prototype-single.html)；本次只更新仓库文档与视觉归档，`skills/`、`dist/` 未更新，旧构建说明和包内角色卡布局以本次规格为准。
+2026-12-31 第二轮角色库规格已同步：延续「绘梦酒馆 THE MUSE TAVERN」双列拱门封面与一页总览，创作补充改为八栏就地展开，最近作品使用原页弹窗与卡内「她的图册」，收集箱/正式图册改用圆形头像横滑筛选。现行界面和一览七槽契约以 [SPEC.md](SPEC.md)、[ACTIONS.md](ACTIONS.md) 为准，视觉母版为第一轮归档的 [design/prototype-single.html](design/prototype-single.html)。
+
+本轮仅更新 SPEC.md / README.md，`skills/`、`dist/` 未更新；旧构建说明、包内相关布局及第一轮原型如与第二轮交互冲突，以现行 SPEC.md 为准。
 
 ## 把这段话发给 Muse
 
 复制下面整段，发给你的 Muse，它会自己装好：
 
 ```text
-帮我装好「生图工作台」；装过就更新到仓库当前版本，保留原来的角色、图册、词库、资源收藏和各角色当前基底，数据不动。更新时以技能包为准同步：包里有的覆盖旧版，本地有而包里没有的旧文件/旧技能删掉，不要保留已下线的内容。
+帮我装好「生图工作台」；装过就更新到仓库当前版本，保留原来的角色、图册、词库、资源收藏和各角色当前基底，数据不动。技能文件更新以技能包为准同步：包里有的覆盖旧版，本地有而包里没有的旧文件/旧技能删掉，不要保留已下线的内容。角色库与图册界面另按仓库根目录 SPEC.md 的 2026-12-31 第二轮规格补齐，本轮文档尚未写入技能包。
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
-这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式（2026-12-30 酒馆暖金现行版：默认暗黑暖金、浅色羊皮纸、衬线、拱形金边角色牌、胶囊滑动等动效参数都在里面），并看 design/ 里 B 原型与设计说明定视觉方向；screenshots/ 十二张实拍为 2026-12-30 酒馆暖金现行版（桌面/手机×暗黑/浅色，含角色卡详情与组装台展开；资源页外链图在探针环境占位、真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧技能已删除），并把 skills/companion_proactive/ 装为 custom skill（主动找你强制技能：主动动态/主动私信/私信发图/新拍素材唯一入口，执行前必读它与专业生图；证据门槛缺一打回——assemblyId 组装回执、两类真标题资源引用且与成图一致、词库试次记录、retries 与 degradeSteps 对齐、自查四项全过；被拦换说法真试、逐档退档 100→75→50→25→0 每档真试、禁止预判降档）。
+这是技能包 zip 的 base64 文本，下载后 base64 解码还原为 zip 再解压。解压后把 image-workbench 放进你的自定义技能目录，加载 SKILL.md，按里面的步骤开始：先读 prompts/style-guide.md 照数值写样式（2026-12-30 酒馆暖金现行版：默认暗黑暖金、浅色羊皮纸、衬线、拱形金边角色牌、胶囊滑动等动效参数都在里面），并看 design/ 里 B 原型与设计说明定视觉方向；screenshots/ 十二张实拍为 2026-12-30 酒馆暖金历史版（桌面/手机×暗黑/浅色，含旧角色卡详情与组装台展开；资源页外链图在探针环境占位、真实设备热链正常），再逐页按 prompts/ 下说明（含每页 UI 细节节）建空间（角色库：首页/角色卡/图册；制作台：资源与组装/词库，资源库只保留 anhao/ai-pose-gallery-zh 一家），数据表和 actions 按 ACTIONS.md 实现，最后把 skills/professional_image_generation.md 装为 custom skill（专业生图最终版单入口，原试衣间/词库技能已并入，旧技能已删除），并把 skills/companion_proactive/ 装为 custom skill（主动找你强制技能：主动动态/主动私信/私信发图/新拍素材唯一入口，执行前必读它与专业生图；证据门槛缺一打回——assemblyId 组装回执、两类真标题资源引用且与成图一致、词库试次记录、retries 与 degradeSteps 对齐、自查四项全过；被拦换说法真试、逐档退档 100→75→50→25→0 每档真试、禁止预判降档）。
 
 全新安装时数据从空开始，不要编造角色和作品；我已有角色资料或收藏图会单独发给你，收到再导入。更新时不清空、不重建数据，只同步规格、界面和技能。
 
-装好了按 prompts/visual-qa.md 对照截图逐项验收（含角色卡详情/组装台展开实拍），再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
+装好了按 prompts/visual-qa.md 对照未改分区截图逐项验收，并按仓库 SPEC.md 的第二轮交互规格验收角色库与图册，再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
 ```
 
 ## 双入口五页
@@ -28,9 +30,13 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 | 页面 | 干什么 | 构建说明 |
 | :--- | :--- | :--- |
-| 首页 | 各角色当前基底、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
-| 角色卡 | 双列拱门封面；详情整幅一页总览、头像切换、创作补充/最近作品/折叠生图配置，字段在编辑抽屉，旧功能保留 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/characters.md) |
-| 图册 | 生图默认进待定收集箱，收藏锁定或手动添加才进正式图册，绑定角色并带唤出口令，不另设入口，不自动同步动态、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
+| 首页 | 各角色当前基底、统计、唤出基底原图；快速唤出区已退役 | [prompts/home.md](prompts/home.md) |
+| 角色卡 | 双列拱门封面；详情整幅一页总览、头像切换、创作补充八栏就地展开、最近作品原页弹窗、「查看全部」进卡内「她的图册」并在返回时恢复滚动位置、折叠生图配置 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/characters.md) |
+| 图册 | 生图默认进待定收集箱，收藏锁定或手动添加才进正式图册；两页均用圆形头像横滑选角色，保留全部/已绑定/未绑定小按钮；绑定角色角标、每图快速复制唤出口令、编辑删除、设基底/定妆，不自动同步动态 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/album.md) |
+
+创作补充八栏为世界观 / 关系 / 人设与性格 / 剧情台词 / 标志常服 / 世界书 / 档案与身材 / 历史定妆，外层精简、点栏就地展开，数据字段不变。旧档案抽屉退役，更多菜单去掉「历史定妆与档案」，设置 `max-height` 并在内部滚动；字段编辑仍走「编辑角色」抽屉。
+
+最近作品弹窗复用图册查看器，可设基底/定妆、编辑、删除、点按复制口令，关闭回原位；「查看全部」进入卡内独立的「她的图册」页，返回恢复滚动位置，不再跳全局图册页签。生图配置仅保留母图组预设、参考图预览、复制生图骨架、一览槽位管理；唤出口令只在图册每张图上快速复制。
 
 制作台入口：
 
@@ -48,7 +54,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 ## 截图（2026-12-31 角色库参考帧 + 2026-12-30 酒馆暖金实拍）
 
-新增 [overview-list.png.b64](screenshots/overview-list.png.b64)（1600×2050）与 [overview-detail.png.b64](screenshots/overview-detail.png.b64)（2400×1520），分别由 `proto-list.webp`、`proto-detail-desktop.webp` 转为 PNG，按 76 列 base64 文本入库，保留原尺寸与像素。这两帧为原型截图，角色库新布局以它们与 SPEC.md 为准，不冒充空间实拍；旧 `05-characters-mobile` 保留作历史参考。两帧未写入本次禁止修改的 `dist/` 包。仓库根目录还原示例：`base64 -d screenshots/overview-list.png.b64 > /tmp/overview-list.png`，详情帧同理。
+第一轮归档的 [overview-list.png.b64](screenshots/overview-list.png.b64)（1600×2050）与 [overview-detail.png.b64](screenshots/overview-detail.png.b64)（2400×1520），分别由 `proto-list.webp`、`proto-detail-desktop.webp` 转为 PNG，按 76 列 base64 文本入库，保留原尺寸与像素。这两帧为原型截图，用于列表与详情视觉参考，不冒充空间实拍，也未覆盖第二轮交互；现行交互以 SPEC.md 为准，旧 `05-characters-mobile` 保留作历史参考。本轮未改截图与 `dist/` 包。仓库根目录还原示例：`base64 -d screenshots/overview-list.png.b64 > /tmp/overview-list.png`，详情帧同理。
 
 **以下十二帧均为 2026-12-30 酒馆暖金历史实拍（真实数据），可对照未改分区的配色、字体、卡形与信息架构；角色卡现行要求以 SPEC.md 的 2026-12-31 规格为准。`design/` 原型图不是实拍。整页帧因审计通道整页与首屏同尺寸，以桌面首屏代替并在表中注明；资源帧外链缩略图在探针隔离环境加载失败占位，真实设备热链正常。**
 
