@@ -6,12 +6,12 @@
 - `candidates` 候选说法：所属项目、说法全文、换了什么、备注
 - `trials` 试次：所属候选、日期、结果（blocked/achieved/reduced）、效果、备注、character_id
 - `works` 图册：名称、口令、characterId（可空=未绑定）、骨架、原图/副本路径、SHA256、标签、入册日期、图片
-- `characters` 角色卡三层字段 + current_base_work_id/master_version/同步字段（见 SPEC.md）
-- `character_photos` 角色图片槽位：characterId、slotKey、图片、备注
+- `characters` 角色卡三层字段 + current_base_work_id/master_version/同步字段；新增独立标志常服 `signature_outfit`（API `signatureOutfit`，不覆盖 `dailyOutfit`）、一览状态 `overview_state`、待更新标记 `overview_needs_update`、发布时间 `overview_published_at`（见 SPEC.md）。
+- `character_photos` 角色图片槽位：characterId、slotKey、图片、备注与来源；封面 `slotKey=cover/group=cover` 含 `focalX/focalY`，一览七槽及一页总览 `portrait-overview-onepage` 为 `group=overview`（存储 `group_key`），含 `status=draft|published` 与三视图头顶/脚底对齐 `alignTop/alignBottom` 元数据。
 - `resources` 资源收藏：标题、来源、分类、链接、缩略图 URL、中英提示词、备注、标签、externalKey 去重
 - `sync_changes` / `migration_log`：同步中继变更与迁移记录（无全局基底/当前人物状态表；基底在 characters.current_base_work_id）
 
-## Actions（名称小写无空格）
+## Actions（调用名小写无空格，新增动作同时列源码 camelCase 名）
 
 - `getworkbench` 首页仪表盘：各角色当前基底、统计（可传 characterId）
 - `listlexicon` / `searchcandidates` 查词库（维度/关键词/characterId+includeUniversal 筛选，后者按过率排序、pending=样本<3）
@@ -22,13 +22,42 @@
 - `listworks`（bound=all|bound|unbound、characterId、query）/ `getwork`（id 或名称口令）/ `creatework`（图片 $file 或路径，手动新增 characterId 可 null，用户说喜欢时传角色 ID 和唤出口令）/ `updatework` / `deletework`（只删条目与空间图片，不影响原图文件；删某角色基底只清该角色指向）
 - `listcharacters` / `getcharacter`（id 或名称口令，无选择报 CHARACTER_REQUIRED）/ `createcharacter` / `updatecharacter`（expectedVersion）/ `deletecharacter`（图保留解绑，返回解绑数+归档事件）
 - `exportcharacter` / `importcharacter` 酒馆式 JSON，extensions.workbench 无损
-- `setcharacterphoto` / `deletecharacterphoto` 维护定妆照，兼容已有定妆照 slotKey 和备注，继续排除补充锚点。列表、详情和首页统一实时计算。N 为该角色实际有图的定妆照数，图片完整度 = N >= 1 ? 100% : 0%。空槽、仅备注、头像、图册作品和当前基底均不计入。
+- `setcharacterphoto` / `deletecharacterphoto` 维护定妆照，兼容已有定妆照 slotKey 和备注，继续排除补充锚点。兼容计数继续在返回中实时计算，首页语义保留，新版角色库列表/详情不展示旧完整度。N 为该角色实际有图的定妆照数，图片完整度 = N >= 1 ? 100% : 0%。空槽、仅备注、头像、图册作品和当前基底均不计入。
+- `setcharactercover`（`setCharacterCover`）/ `setoverviewslot`（`setOverviewSlot`）/ `setoverviewstate`（`setOverviewState`）：独立封面、一览单槽与草稿/发布状态，字段契约及影响边界见下节。新版列表/详情不展示旧完整度与计数标签，兼容返回字段继续保留。
 - `setcurrentbase` 每角色契约：为指定角色设/清其基底，未绑定图不能设、跨卡拒绝
 - `assembleprompt` 组装提示词：显式制作角色+该角色基底（baseLabel/masterVersion）+维度+改什么，可传 resourceId 注入参考并注明来源；detail=core|full，返回 charCount、characterCharCount、driftChecklist、anchorSummary
 - `getinteractioncontext` 互动上下文 detail=core|full，返回 charCount，无选择报 CHARACTER_REQUIRED
 - `browseresources` 单库 anhao 检索（四库 7162，安全只认 is_nsfw，计数口径见 SPEC.md）
 - `listresources` / `createresource`（externalKey 自动去重）/ `updateresource` / `deleteresource`
 - `seedworkbench` 种子导入（已导入跳过）
+
+## 角色库一览定妆动作（2026-12-31）
+
+已核对本文现有条目：`setcharacterphoto/deletecharacterphoto`、`setprimaryportrait`、`deriveavatar/confirmavatar`、`setworkasprimaryportrait` 与 `setcurrentbase` 均保留，以下三个新动作补齐独立封面、一览槽位和状态能力，不替换旧动作。字段以空间已落地动作定义为准。
+
+### setCharacterCover（调用名 setcharactercover）
+
+- 入参：`characterId` 必填；图片来源可选 `workId`（已绑定该角色且有图的正式图册作品）、`sourceSlotKey`（该角色有图的已有定妆槽）或上传 `imageBase64`（可由 `$file` 传入）+ 可选 `imageContentType`。图册/已有槽来源复用同一原图与媒体引用，不复制图片字节，不自动改绑定；不存在、未绑定/错绑角色或无图来源明确报错。
+- 裁切焦点 `focalX/focalY` 为 0–100 百分比，初始默认 50/31，省略时沿用已有值；已有封面时可以只传焦点调整裁切，没有封面又未给图片来源时报错。`clear=true`（默认 false）仅清除封面记录，列表回退主定妆/一览正面展示，不创建回退封面。
+- 写入 `slotKey=cover/group=cover`。设置、更换、调焦点、清除封面不改变当前基底、七槽、一页总览、主定妆、母图参考组或头像；封面不自动跟随基底或最新作品。
+- 返回 `{ok, filled, masterVersion, message}`。
+
+### setOverviewSlot（调用名 setoverviewslot）
+
+- 入参：`characterId`、`slotKey` 必填；`slotKey` 仅接受七槽 `full-front/full-side/full-back/face-front/face-45/face-side/portrait-outfit-board` 或一页总览 `portrait-overview-onepage`，统一写入 `group=overview`。
+- 图片来源为 `workId`（已绑定该角色且有图的作品，复用原图/媒体引用）或 `imageBase64` 上传 + 可选 `imageContentType`。无新图时可更新已有槽的元数据；目标槽不存在且未给图片时报错，来源无图或绑定不符拒绝且不自动改绑定。
+- `alignTop/alignBottom` 可选，取 0–100 的图内纵向百分比，也可为 null；全身正面/侧面/背面用这两个值记录头顶与脚底位置，供三视图对齐。`status=draft|published`，默认 `published`；可先将单槽重拍存为草稿再发布。
+- 单次仅替换指定一格。替换七槽中的一格不覆盖其他六槽或一页总览；替换一页总览不拆写七槽；封面、当前基底与头像均不改变，不隐式设置主定妆，也不自动生成/重拍其他角色。母图组按预设读取最新的对应槽位，不重写预设或其他参考槽。
+- 返回 `{ok, slotKey, filledCount, masterVersion, message}`；`filledCount` 只数七槽有图项，分母恒为 7，一页总览、封面、头像、基底与仅备注不计数。
+
+### setOverviewState（调用名 setoverviewstate）
+
+- 入参 `{characterId, state}`，`state` 为 `draft|published`。发布时将现有 `group=overview` 七槽与一页总览槽标为 `published`，保存角色发布状态和发布时间，清除「一览待更新」标记；退回草稿仅切换角色层状态，不清图或抹掉历史槽位。读取角色时另可返回 `none/partial`，用于未建立和「已准备 x/7」展示。
+- 已发布后修改角色字段会标 `overviewNeedsUpdate`，重新发布清除该标记。状态切换不改七槽/总览的图片、裁切或对齐元数据，不生成缺失图片，不要求以旧图片完整度代替一览状态。
+- 不改变封面、当前基底、主定妆、母图参考组或头像，不自动生成其他角色一览、不自动同步动态、不自动换头像；头像仍走 `deriveavatar` 预览与 `confirmavatar` 明确确认。
+- 返回 `{ok, state, filledCount, masterVersion, message}`。三个动作都只作用于指定角色；危险项仍由既有确认流程处理，取消零写入。
+
+母图参考组为常规 `full-front+face-45`、锁定常服再加 `portrait-outfit-board`、指定角度选择单槽；`signatureOutfit` 与 `dailyOutfit` 独立。以上增量仅用于角色库列表/详情及其数据契约，伴侣空间、制作台、词库、资源库既有动作与同步语义不变。
 
 ## 同步中继（2026-12-29）
 

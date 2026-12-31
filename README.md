@@ -4,6 +4,8 @@
 
 空间源码由 Muse 构建系统托管、无法直接导出，本仓库保存完整规格：每分区一份详细构建说明、风格指南、数据模型与接口清单、专业生图技能、实拍截图。其他 Muse 照此即可建出同款空间。
 
+2026-12-31 角色库列表/详情已同步为「绘梦酒馆 THE MUSE TAVERN」双列拱门封面与一页总览：现行界面和一览七槽契约以 [SPEC.md](SPEC.md)、[ACTIONS.md](ACTIONS.md) 为准，视觉母版为 [design/prototype-single.html](design/prototype-single.html)；本次只更新仓库文档与视觉归档，`skills/`、`dist/` 未更新，旧构建说明和包内角色卡布局以本次规格为准。
+
 ## 把这段话发给 Muse
 
 复制下面整段，发给你的 Muse，它会自己装好：
@@ -27,7 +29,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | 页面 | 干什么 | 构建说明 |
 | :--- | :--- | :--- |
 | 首页 | 各角色当前基底、统计、快速唤出口令 | [prompts/home.md](prompts/home.md) |
-| 角色卡 | 三层角色卡：档案锁定 / 生图锚点 / 互动人设，定妆照有一张即 100%，无图为 0%，只显示实有张数，不催填 | [prompts/characters.md](prompts/characters.md) |
+| 角色卡 | 双列拱门封面；详情整幅一页总览、头像切换、创作补充/最近作品/折叠生图配置，字段在编辑抽屉，旧功能保留 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/characters.md) |
 | 图册 | 生图默认进待定收集箱，收藏锁定或手动添加才进正式图册，绑定角色并带唤出口令，不另设入口，不自动同步动态、绑定角色角标、筛选删除、设当前基底 | [prompts/album.md](prompts/album.md) |
 
 制作台入口：
@@ -44,11 +46,13 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 - [伴侣主动找你（强制指导）](skills/companion_proactive/SKILL.md)：主动动态/主动私信/私信发图/新拍素材唯一入口，执行前必读本技能与专业生图，证据门槛缺一打回、退档真试口径
 - [专业生图（整合精简版）](skills/professional_image_generation.md)：生图唯一入口。探底线目标+五项对齐+两段式推进+词库账本+六轴前沿与选项选材池+服装定义+词库收藏落点；原内衣试衣间/提示词测试词库技能已并入，旧文件保留作历史档案，不再单独调用
 
-## 截图（走查实拍 2026-12-30，酒馆暖金现行版）
+## 截图（2026-12-31 角色库参考帧 + 2026-12-30 酒馆暖金实拍）
 
-**以下十二帧均为 2026-12-30 酒馆暖金现行版实拍（真实数据），可对照配色、字体、卡形与信息架构；数值以 prompts/style-guide.md 为准。`design/` 原型图不是实拍。整页帧因审计通道整页与首屏同尺寸，以桌面首屏代替并在表中注明；资源帧外链缩略图在探针隔离环境加载失败占位，真实设备热链正常。**
+新增 [overview-list.png.b64](screenshots/overview-list.png.b64)（1600×2050）与 [overview-detail.png.b64](screenshots/overview-detail.png.b64)（2400×1520），分别由 `proto-list.webp`、`proto-detail-desktop.webp` 转为 PNG，按 76 列 base64 文本入库，保留原尺寸与像素。这两帧为原型截图，角色库新布局以它们与 SPEC.md 为准，不冒充空间实拍；旧 `05-characters-mobile` 保留作历史参考。两帧未写入本次禁止修改的 `dist/` 包。仓库根目录还原示例：`base64 -d screenshots/overview-list.png.b64 > /tmp/overview-list.png`，详情帧同理。
 
-入库帧经 256 色量化压缩（原图在空间实拍通道，版式与配色不受影响）；图片以 base64 文本入库（`screenshots/*.png.b64`），还原：`base64 -d 01-library-home.png.b64 > 01-library-home.png`；zip 包内含 PNG 本体。含角色名截图按空间所有者要求原样入库。
+**以下十二帧均为 2026-12-30 酒馆暖金历史实拍（真实数据），可对照未改分区的配色、字体、卡形与信息架构；角色卡现行要求以 SPEC.md 的 2026-12-31 规格为准。`design/` 原型图不是实拍。整页帧因审计通道整页与首屏同尺寸，以桌面首屏代替并在表中注明；资源帧外链缩略图在探针隔离环境加载失败占位，真实设备热链正常。**
+
+以下十二帧经 256 色量化压缩（原图在空间实拍通道，版式与配色不受影响）；图片以 base64 文本入库（`screenshots/*.png.b64`），还原：`base64 -d 01-library-home.png.b64 > 01-library-home.png`；这十二帧的 PNG 本体在 zip 包内。含角色名截图按空间所有者要求原样入库。
 
 | 文件 | 页面 | 版式要点 |
 | :--- | :--- | :--- |
@@ -72,8 +76,8 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 - `SPEC.md` — 总规格
 - `ACTIONS.md` — 数据表与全部 actions 清单及语义
 - `skills/` — 专业生图最终版（旧试衣间/词库文件为档案）+ companion_proactive 主动找你强制技能副本（SKILL.md+skill.yaml）
-- `design/` — B 酒馆暖金原型（prototype-b-tavern.html，占位图模拟数据）与四方向设计说明（design-notes.md，档案）
-- `screenshots/` — 实拍截图 base64（2026-12-30 酒馆暖金现行版十二帧，含浅色版/角色卡详情/组装台展开）
+- `design/` — 2026-12-31 角色库视觉母版 `prototype-single.html`（图片内嵌、可独立打开）；旧 B 酒馆暖金原型与四方向设计说明保留为档案
+- `screenshots/` — PNG 的 base64 文本：2026-12-31 角色库列表/桌面详情两帧原型截图，以及 2026-12-30 酒馆暖金十二帧历史实拍（含浅色版/旧角色卡详情/组装台展开）
 - `dist/image-workbench-skill.zip.b64` — 技能包 zip 的 base64 文本（解码还原 zip）（顶层目录 `image-workbench/`）
 
 **ZIP · SHA-256**
