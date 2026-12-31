@@ -4,16 +4,16 @@
 
 空间源码由 Muse 构建系统托管、无法直接导出，本仓库保存完整规格：每分区一份详细构建说明、风格指南、数据模型与接口清单、专业生图技能、实拍截图。其他 Muse 照此即可建出同款空间。
 
-2026-12-31 第二轮角色库规格已同步：延续「绘梦酒馆 THE MUSE TAVERN」双列拱门封面与一页总览，创作补充改为八栏就地展开，最近作品使用原页弹窗与卡内「她的图册」，收集箱/正式图册改用圆形头像横滑筛选。现行界面和一览七槽契约以 [SPEC.md](SPEC.md)、[ACTIONS.md](ACTIONS.md) 为准，视觉母版为第一轮归档的 [design/prototype-single.html](design/prototype-single.html)。
+2026-12-31 第三轮角色库规格已同步：延续「绘梦酒馆 THE MUSE TAVERN」双列拱门封面与一页总览，角色卡档案精简为五栏、外层一句话点开几行；卡内「她的图册」锁定当前角色，分正式作品与待定收集两段；图片详情新增「设为封面」「以此图做一览」，删除「设为定妆照」。全局图册的所有角色头像筛选不变。现行界面与操作以 [SPEC.md](SPEC.md) 为准，一览七槽基础数据契约沿用 [ACTIONS.md](ACTIONS.md)，视觉母版为第一轮归档的 [design/prototype-single.html](design/prototype-single.html)。
 
-本轮仅更新 SPEC.md / README.md，`skills/`、`dist/` 未更新；旧构建说明、包内相关布局及第一轮原型如与第二轮交互冲突，以现行 SPEC.md 为准。
+本轮仅更新 SPEC.md / README.md，数据字段不动，`skills/`、`dist/` 未更新；旧构建说明、包内相关布局及第一轮原型如与第三轮交互冲突，以现行 SPEC.md 为准。
 
 ## 把这段话发给 Muse
 
 复制下面整段，发给你的 Muse，它会自己装好：
 
 ```text
-帮我装好「生图工作台」；装过就更新到仓库当前版本，保留原来的角色、图册、词库、资源收藏和各角色当前基底，数据不动。技能文件更新以技能包为准同步：包里有的覆盖旧版，本地有而包里没有的旧文件/旧技能删掉，不要保留已下线的内容。角色库与图册界面另按仓库根目录 SPEC.md 的 2026-12-31 第二轮规格补齐，本轮文档尚未写入技能包。
+帮我装好「生图工作台」；装过就更新到仓库当前版本，保留原来的角色、图册、词库、资源收藏和各角色当前基底，数据不动。技能文件更新以技能包为准同步：包里有的覆盖旧版，本地有而包里没有的旧文件/旧技能删掉，不要保留已下线的内容。角色库与图册界面另按仓库根目录 SPEC.md 的 2026-12-31 第三轮规格补齐，本轮文档尚未写入技能包。
 
 https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-workbench-skill.zip.b64
 
@@ -21,7 +21,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 全新安装时数据从空开始，不要编造角色和作品；我已有角色资料或收藏图会单独发给你，收到再导入。更新时不清空、不重建数据，只同步规格、界面和技能。
 
-装好了按 prompts/visual-qa.md 对照未改分区截图逐项验收，并按仓库 SPEC.md 的第二轮交互规格验收角色库与图册，再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
+装好了按 prompts/visual-qa.md 对照未改分区截图逐项验收，并按仓库 SPEC.md 的第三轮交互规格验收角色库与图册，再按 SKILL.md 验收清单检查一遍，告诉我怎么开始用。
 ```
 
 ## 双入口五页
@@ -31,12 +31,16 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 | 页面 | 干什么 | 构建说明 |
 | :--- | :--- | :--- |
 | 首页 | 各角色当前基底、统计、唤出基底原图；快速唤出区已退役 | [prompts/home.md](prompts/home.md) |
-| 角色卡 | 双列拱门封面；详情整幅一页总览、头像切换、创作补充八栏就地展开、最近作品原页弹窗、「查看全部」进卡内「她的图册」并在返回时恢复滚动位置、折叠生图配置 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/characters.md) |
-| 图册 | 生图默认进待定收集箱，收藏锁定或手动添加才进正式图册；两页均用圆形头像横滑选角色，保留全部/已绑定/未绑定小按钮；绑定角色角标、每图快速复制唤出口令、编辑删除、设基底/定妆，不自动同步动态 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/album.md) |
+| 角色卡 | 双列拱门封面；详情整幅一页总览、头像切换、档案五栏精简展开、最近作品原页弹窗；「查看全部」进入锁定当前角色的「她的图册」，分正式作品/待定收集两段，返回恢复滚动位置；折叠生图配置 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/characters.md) |
+| 图册 | 生图默认进待定收集箱，收藏锁定或手动添加才进正式图册；全局两页仍可用所有角色的圆形头像横滑筛选，保留全部/已绑定/未绑定小按钮；绑定角色角标、每图复制口令/骨架、设基底、设封面、以此图做一览、编辑删除，不自动同步动态 | [SPEC.md 现行规格](SPEC.md)；[原构建说明](prompts/album.md) |
 
-创作补充八栏为世界观 / 关系 / 人设与性格 / 剧情台词 / 标志常服 / 世界书 / 档案与身材 / 历史定妆，外层精简、点栏就地展开，数据字段不变。旧档案抽屉退役，更多菜单去掉「历史定妆与档案」，设置 `max-height` 并在内部滚动；字段编辑仍走「编辑角色」抽屉。
+角色卡档案（创作补充）固定五栏：身材与外观 / 身份与生活 / 性格与关系 / 穿搭偏好（偏好色系与风格类型 + 标志常服 + 日常穿着）/ 喜好。每栏外层一句话，点开几行；删除历史定妆栏，世界观长文、剧情台词、世界书全文、互动人设全文、创作者备注与档案长表退出展示，原资料与数据字段保留。旧档案抽屉退役，更多菜单去掉「历史定妆与档案」，设置 `max-height` 并在内部滚动；字段编辑仍走「编辑角色」抽屉。
 
-最近作品弹窗复用图册查看器，可设基底/定妆、编辑、删除、点按复制口令，关闭回原位；「查看全部」进入卡内独立的「她的图册」页，返回恢复滚动位置，不再跳全局图册页签。生图配置仅保留母图组预设、参考图预览、复制生图骨架、一览槽位管理；唤出口令只在图册每张图上快速复制。
+最近作品弹窗复用图册查看器，关闭回原位；「查看全部」进入卡内独立的「她的图册」，下探锁死当前角色、不显示头像切换，分「正式作品」「待定收集」两段，返回恢复角色与滚动位置。全局「图册」页签仍查看所有角色并提供头像筛选。
+
+三处图片详情统一删除「设为定妆照」，新增「设为封面」与「以此图做一览」，保留复制口令/完整骨架、设基底、编辑、删除。正式作品与待定图均可按绑定角色写入拱门封面槽 `slotKey=cover/group=cover`，不自动升级待定图或改基底/主定妆；封面未设时先回退一览正面 `full-front`，缺失再用主定妆。「以此图做一览」仅复制以该图为参考、按规范拍七槽加一页总览的提示词，不直接生成或改槽。待定图不参与基底、正式计数及口令唤出的规则保留。
+
+生图配置仅保留母图组预设、参考图预览、复制生图骨架、一览槽位管理；唤出口令只在图册每张图上快速复制。
 
 制作台入口：
 
@@ -54,7 +58,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 ## 截图（2026-12-31 角色库参考帧 + 2026-12-30 酒馆暖金实拍）
 
-第一轮归档的 [overview-list.png.b64](screenshots/overview-list.png.b64)（1600×2050）与 [overview-detail.png.b64](screenshots/overview-detail.png.b64)（2400×1520），分别由 `proto-list.webp`、`proto-detail-desktop.webp` 转为 PNG，按 76 列 base64 文本入库，保留原尺寸与像素。这两帧为原型截图，用于列表与详情视觉参考，不冒充空间实拍，也未覆盖第二轮交互；现行交互以 SPEC.md 为准，旧 `05-characters-mobile` 保留作历史参考。本轮未改截图与 `dist/` 包。仓库根目录还原示例：`base64 -d screenshots/overview-list.png.b64 > /tmp/overview-list.png`，详情帧同理。
+第一轮归档的 [overview-list.png.b64](screenshots/overview-list.png.b64)（1600×2050）与 [overview-detail.png.b64](screenshots/overview-detail.png.b64)（2400×1520），分别由 `proto-list.webp`、`proto-detail-desktop.webp` 转为 PNG，按 76 列 base64 文本入库，保留原尺寸与像素。这两帧为原型截图，用于列表与详情视觉参考，不冒充空间实拍，也未覆盖后续两轮交互；现行第三轮交互以 SPEC.md 为准，旧 `05-characters-mobile` 保留作历史参考。本轮未改截图与 `dist/` 包。仓库根目录还原示例：`base64 -d screenshots/overview-list.png.b64 > /tmp/overview-list.png`，详情帧同理。
 
 **以下十二帧均为 2026-12-30 酒馆暖金历史实拍（真实数据），可对照未改分区的配色、字体、卡形与信息架构；角色卡现行要求以 SPEC.md 的 2026-12-31 规格为准。`design/` 原型图不是实拍。整页帧因审计通道整页与首屏同尺寸，以桌面首屏代替并在表中注明；资源帧外链缩略图在探针隔离环境加载失败占位，真实设备热链正常。**
 
@@ -102,8 +106,9 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 
 组装槽位可带 `externalKey`（与 `resourceId` 并列），`assemblePrompt` 返回 references 每项回显 resourceId/externalKey；伴侣拍照派发据此把所用姿势/服装参考记入 shootingEvidence.resourceRefs（kind+externalKey/resourceId+title）。身材数字只在工作台/提示词，不进伴侣空间。详见 SPEC.md 与 ACTIONS.md 对应节。
 
-## 2026-12-30 图册照片设为定妆照
-角色卡关联图册照片详情可一键「设为定妆照」设为主定妆（动作 `setworkasprimaryportrait`，契约见 ACTIONS.md，UI 见 prompts/album.md）。
+## 2026-12-30 图册照片设为定妆照（历史；2026-12-31 第三轮已撤下入口）
+
+该轮曾提供一键「设为定妆照」；第三轮已删除图片详情中的该按钮，改用「设为封面」与「以此图做一览」，现行交互见 SPEC.md。既有定妆数据与 `setworkasprimaryportrait` 兼容动作保留，基础契约见 ACTIONS.md。
 
 ## 2026-12-30 双淫乱度、退档保发与资源真选强校验
 伴侣每角色淫乱度拆发图/聊天双滑杆独立调（旧值迁移同值）；主动生图被拦换说法重试、仍不行逐档降发图尺度退档保发并记 degradeSteps；姿势/服装必须 browseResources 真挑+assemblePrompt 真组装、引用与成图一致才 verified，占位引用不算。详见 SPEC.md 与 ACTIONS.md 对应节。
