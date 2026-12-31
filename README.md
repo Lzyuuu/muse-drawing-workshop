@@ -113,3 +113,7 @@ https://raw.githubusercontent.com/Lzyuuu/muse-drawing-workshop/main/dist/image-w
 证据门槛（缺一打回，2026-12-30 现行，覆盖此前「自发带图无证据标未核验照发」对新主动带图的处理）：主动动态/主动私信带图/私信发图/新拍素材回写时，`shootingEvidence` 必须同时齐全——①组装回执 `resourceSelection.assemblyId` 非空（工作台 assemblePrompt 真组装返回的回执标识）；②资源引用两类真标题：`resourceRefs` 同时含 pose 与 costume 真选条目（真标题、非占位/泛称），`resourceSelection.pose/costume` 与之对应且 `matchesImage=true`（引用与成图一致）；③词库试次记录 `lexiconTrial={recorded:true,projectId,candidateId,trialId}`（本次生成/被拦已当次记入工作台词库，id 以工作台回执为准）；④`retries` 与 `degradeSteps` 对齐（见退档口径）；⑤自查四项 `selfCheck` 全 true（含身材量感 bodyVolumeOk）且 `anchorLocked=true`、文案查重 `captionDedup.checkedAgainst>=1`。任一缺失/占位/不对齐，服务端拒绝本次发帖/发图回写并返回缺项原因（不建帖、不落带图消息、不标 job 成功），执行者补齐证据或重做后再交，不拿缩水图/旧图冒充合格。verified 仍服务端判定，齐全才 true。旧帖/旧消息不回填不追溯；本人代发/manual、纯文字私信不受门槛影响。
 
 技能副本：`skills/companion_proactive/`（SKILL.md+skill.yaml），与专业生图一并安装；细节见 SPEC.md 同名节与 ACTIONS.md 对应节。
+
+## ai-pose-gallery MCP 连接器（2026-12-31）
+
+主动拍照选材优先走 ai-pose-gallery Remote MCP（端点 https://ai-pose-gallery.anhao.app/mcp，免密钥只读 8 工具）。连接器副本在 `connectors/custom.ai-pose-gallery/`（CONNECTOR.md、connector.yaml、bin/client.py），安装到本机 `~/workspace/custom-connectors/custom.ai-pose-gallery/` 同结构，实测：`python3 ~/workspace/custom-connectors/custom.ai-pose-gallery/bin/client.py list-tools` 应列 8 工具。选材规矩见 skills/companion_proactive/SKILL.md。

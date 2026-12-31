@@ -1,0 +1,6 @@
+id: "custom.ai-pose-gallery"
+title: "AI Pose Gallery"
+description: "Search pose, costume, character-card and portrait references and compose image recipes via the public ai-pose-gallery Remote MCP."
+include_in_prompt: true
+require_auth: false
+aliases: ["姿势库", "ai-pose-gallery", "anhao"]

@@ -8,6 +8,8 @@
 ## 拍照铁律
 她决定拍什么：人设/轨迹/动态倾向定场景情绪，绝不OOC。工作台角色卡锚点+她自己的基底锁人，身材厘米+罩杯双写不缩水。资源库真挑姿势+服装、assemblePrompt 真组装并留组装回执。查词库高过率说法。发图淫乱度管衣服姿势表情，聊天淫乱度管文案语气，互不影响。文案近5条查重。
 
+选材优先走姿势库 MCP 灵活检索（连接器见 Available connectors）：按当前生活槽位的场景/活动/穿搭语义调 search_poses+search_costumes，include_preview 先看图再选，发图档决定 include_nsfw 与选材尺度（低档不开、高档可开，退档时同步收尺度）；选中后 compose_character_recipe 拿参考图链接与姿势服装描述。配方 prompt 默认无脸展示口径，只取姿势服装段，人物身份以角色卡锚点+基底为准，绝不照抄无脸段。工作台静态资源库作备选。证据衔接：MCP 选中条目的真实 id+标题写进资源引用（姿势、服装两类），assemblePrompt 组装回执仍是证据核心；工作台组装不可用时如实标注 MCP 配方来源（条目 id/标题/参考图链接），不伪造 asm_。
+
 ## 硬拦截退档统一口径
 被拦先判输入/出图，换说法单变量真试，每次尝试如实计 retries 并记词库试次；仍不行逐档降发图尺度 100→75→50→25→0，每档真试生成，degradeSteps 与 retries 必须对齐，禁止预判降档、禁止 retries 记0 却写退档链。最低档仍失败才回写失败。身材收档判不合格：同档换服装/构图重试身材，不许保发凑数。身材与发图档位独立：低档严实服装也必须身材厘米+罩杯双写、版型收腰贴合曲线（不用「撑起衣料」类易撞线措辞），量感对不上角色卡判不合格重拍，不许拿档位低当借口放行。
 
@@ -26,6 +28,7 @@
 
 ## Available connectors
 
+- [AI Pose Gallery](~/workspace/custom-connectors/custom.ai-pose-gallery/CONNECTOR.md)：姿势/服装/角色卡/人像语义检索、预览选图、配方组装，公开只读免密钥。命令 `python3 ~/workspace/custom-connectors/custom.ai-pose-gallery/bin/client.py call-tool --name <tool> --arguments-file <json>`。
 - Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
 
 - If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
