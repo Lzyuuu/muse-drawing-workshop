@@ -1,0 +1,8 @@
+name: "character_overview_sheet"
+title: "一览定妆（角色定妆照制作）"
+description: "给已有角色做一览定妆唯一入口：凑齐角色卡/身份参考/标志常服/身材数值，身份锁定块+槽位块两层模板，七槽分格拍（全身正侧背、头部三角度单独拍、服饰拆解八格）逐格自查只重拍漂移格，代码拼一页总览，写入工作台槽位并发布；单图不直接设定妆、封面与定妆分开、不擅自改档案数值。配合专业生图与生图工作台 ti-shi-ci-ce-shi-ci-ku。"
+category: "Creation"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
